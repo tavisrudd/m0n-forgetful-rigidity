@@ -1,0 +1,80 @@
+{
+ "f8_tower_normalizers": [
+  {
+   "H_order": 4,
+   "N_Sn_H_order": 24,
+   "n": 5,
+   "quotient_order": 6,
+   "ratio_over_frob": 2
+  },
+  {
+   "H_order": 6,
+   "N_Sn_H_order": 36,
+   "n": 6,
+   "quotient_order": 6,
+   "ratio_over_frob": 2
+  },
+  {
+   "H_order": 14,
+   "N_Sn_H_order": 42,
+   "n": 7,
+   "quotient_order": 3,
+   "ratio_over_frob": 1
+  }
+ ],
+ "negative_controls": [
+  {
+   "case": "G_7(F_8)_rewired_2edges",
+   "reason": "fibre_size_mismatch",
+   "recognized": false
+  },
+  {
+   "case": "G_6(F_8)_ambiguous_boundary",
+   "reason": "axis_count_180_expected_6",
+   "recognized": false
+  }
+ ],
+ "positive_cases": [
+  {
+   "edges": 9072,
+   "n": 6,
+   "q": 11,
+   "reason": "ok",
+   "recognized": true,
+   "vertices": 504
+  },
+  {
+   "edges": 2520,
+   "n": 7,
+   "q": 8,
+   "reason": "ok",
+   "recognized": true,
+   "vertices": 360
+  },
+  {
+   "edges": 8820,
+   "n": 7,
+   "q": 9,
+   "reason": "ok",
+   "recognized": true,
+   "vertices": 840
+  },
+  {
+   "edges": 52920,
+   "n": 7,
+   "q": 11,
+   "reason": "ok",
+   "recognized": true,
+   "vertices": 3024
+  },
+  {
+   "edges": 20160,
+   "n": 8,
+   "q": 9,
+   "reason": "ok",
+   "recognized": true,
+   "vertices": 2520
+  }
+ ],
+ "schema": "m0n-recognizer-and-f8/1"
+}

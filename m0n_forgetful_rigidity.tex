@@ -1,0 +1,1215 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Combinatorial Rigidity of Forgetful-Map Graphs on M0,n(F)},pdfauthor={Tavis Rudd}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+
+\title{Combinatorial Rigidity of Forgetful-Map Graphs on \texorpdfstring{$M_{0,n}(F)$}{M0,n(F)}}
+\author{Tavis Rudd}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n\ge 5$ and a field $F$, let $M_{0,n}(F)$ be the moduli space of $n$
+ordered distinct points on $\PP^1(F)$ modulo $\PGL(2,F)$, and let $G_n(F)$ be
+the undirected graph on $M_{0,n}(F)$ joining two configurations when they agree
+under at least one of the $n$ forgetful maps $M_{0,n}(F)\to M_{0,n-1}(F)$. We
+prove a point-set combinatorial counterpart to the Bruno--Mella and
+Fantechi--Massarenti automorphism theorems: for every $n\ge 7$ with $|F|\ge n+1$,
+for $n=6$ with $|F|\ge 10$, and for $n=5$ with $|F|\ge 14$ (extended
+computationally to $\F_7,\F_9$ at $n=6$ and $\F_{11},\F_{13}$ at $n=5$), every
+graph isomorphism $G_n(F)\to G_n(F')$ to a graph over an arbitrary field $F'$
+forces $F\cong F'$ and is uniquely induced by $S_n\times\Iso(F,F')$. In
+particular, $\Aut(G_n(F))\cong S_n\times\Aut(F)$, and $\Aut(G_n(\R))=S_n$.
+
+The proof exposes a sharp phase transition between $n=5$ and $n\ge 6$. At
+$n=5$ (the Bol $5$-web on $\overline{M}_{0,5}$), non-fibre cliques reach size
+$10$; we prove the sharp universal bound $|C|\le 10$ via Chasles's theorem and
+a Klein-four coset lemma, together with characteristic-dependent refinements
+for cliques meeting a fibre in four points. For $n\ge 6$, non-fibre cliques
+disappear over every field, so fibres form a partial linear space recovered
+from edge neighbourhoods and grouped into the $n$ fibration classes by a
+common-transversal relation. We also establish the partial forgetful-map
+rigidity threshold at $k=n-1$, report the small-order boundary for $n=5,6$
+(explaining the transitive exceptions via normalizer quotients $N_{S_n}(H)/H$
+and $G_5(\F_9)$ via piecewise Frobenius), and give a deterministic
+$O(|V|+|E|\,n^2)$ adjacency-list recognizer for $G_n(\F_q)$ ($n\ge 6$).
+\end{abstract}
+
+\noindent\textbf{Keywords.} moduli space of genus-zero curves; forgetful maps;
+Bol $5$-web; graph automorphism; semilinear rigidity; finite fields; graph
+recognition.
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification.} 05C25, 14H10,
+20B25, 51E21, 53A60.
+
+\section{Introduction}
+\label{sec:intro}
+
+For an integer $n\ge 4$ and a field $F$, let $M_{0,n}(F)$ denote the set of
+ordered $n$-tuples of pairwise distinct points of $\PP^1(F)$ modulo the
+diagonal action of $\PGL(2,F)$. Normalizing the first three markings to
+$(0,1,\infty)$ identifies $M_{0,n}(F)$ with the set of $(n-3)$-tuples
+$(x_1,\dots,x_{n-3})$ of pairwise distinct elements of $D_F:=F\setminus\{0,1\}$.
+For each $i\in\{1,\dots,n\}$, the $i$th forgetful map
+\[
+  \pi_i : M_{0,n}(F) \longrightarrow M_{0,n-1}(F)
+\]
+omits the $i$th marking. Given a subset $I\subseteq\{1,\dots,n\}$ of size $k$,
+define the \emph{$k$-of-$n$ forgetful-map graph} $G_{n,I}(F)$ on the vertex set
+$M_{0,n}(F)$ by joining two distinct configurations $p,q\in M_{0,n}(F)$ when
+$\pi_i(p)=\pi_i(q)$ for at least one $i\in I$. Because $S_n$ acts transitively
+on $k$-subsets of $\{1,\dots,n\}$, the isomorphism type of $G_{n,I}(F)$ depends
+only on $k=|I|$; we write $G_{n,k}(F)$ for this isomorphism class and
+$G_n(F):=G_{n,n}(F)$ for the full $n$-fibration graph.
+
+The symmetric group $S_n$ acts on $M_{0,n}(F)$ by permuting the $n$ markings,
+and any field isomorphism $\chi:F\to F'$ acts coordinatewise via
+$(x_1,\dots,x_{n-3})\mapsto(\chi(x_1),\dots,\chi(x_{n-3}))$. These actions
+commute and induce graph isomorphisms $G_n(F)\to G_n(F')$. Our first theorem
+shows that once $n\ge 5$ and $|F|$ lies above an explicit threshold, no other
+graph isomorphisms exist.
+
+\begin{theorem}[Combinatorial rigidity of $G_n(F)$]\label{thm:main}
+Let $n\ge 5$, let $F$ and $F'$ be fields, and assume one of the following:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item $n\ge 7$ and $|F|\ge n+1$;
+  \item $n=6$ and $|F|\ge 10$ (or $F\in\{\F_7,\F_9\}$, certified computationally);
+  \item $n=5$ and $|F|\ge 14$ (or $F\in\{\F_{11},\F_{13}\}$, certified
+    computationally).
+\end{enumerate}
+Then every graph isomorphism $\phi:G_n(F)\to G_n(F')$ forces $F\cong F'$ and is
+induced by a unique pair $(\sigma,\chi)\in S_n\times\Iso(F,F')$. In particular,
+\[
+  \Aut(G_n(F)) \cong S_n \times \Aut(F).
+\]
+\end{theorem}
+
+Over $\R$, the only field automorphism is the identity, so
+$\Aut(G_n(\R))=S_n$ for every $n\ge 5$. For comparison, Bruno and
+Mella~\cite{BrunoMella} proved $\Aut(\overline{M}_{0,n})=S_n$ over $\C$ for
+$n\ge 5$, and Fantechi and Massarenti~\cite{FantechiMassarenti} extended this
+scheme-theoretic rigidity to arbitrary fields. Theorem~\ref{thm:main} is a
+point-set combinatorial counterpart: it imposes no algebraic, regular, or
+continuous structure on $\phi$, only preservation of a single uncoloured binary
+relation on the rational points $M_{0,n}(F)$.
+
+\paragraph{Three regimes and proof overview.}
+The argument divides into three regimes (Table~\ref{tab:regimes}). At $n=4$,
+forgetting any marking yields a constant map to the singleton $M_{0,3}(F)$, so
+$G_4(F)$ is the complete graph on $D_F$ with full symmetry $\Sym(D_F)$. At
+$n=5$, the five forgetful maps $\pi_1,\dots,\pi_5$ form the classical
+\emph{Bol $5$-web} on $M_{0,5}(F)\subset\overline{M}_{0,5}(F)$: four pencils of
+lines through a projective frame in $\PG(2,F)$ together with the pencil of
+conics through the frame~\cite{Pirio2023}. Here non-fibre cliques exist and
+reach size $10$ whenever $\mathrm{char}\,F\ne 2,3$ and $F$ contains a primitive
+cube root of unity $\omega$. The core step is proving the uniform
+field-general bound $|C|\le 10$ (Theorem~\ref{thm:ten-clique}). Double counting
+($5\cdot 11=55\not\equiv 0\pmod 3$) forces any non-fibre clique of size at least
+$11$ to contain four points on some fibre $L=\{c_0=a\}$. By Chasles's theorem
+on conics, the four projections of any outside vertex onto $L$ have constant
+cross-ratio $a$, confining all outside permutations to $\Stab_{S_4}(a)$. A
+five-line Klein-four ($V_4$) coset lemma then closes every characteristic,
+including characteristics $2$ and $3$.
+
+At $n\ge 6$, non-fibre cliques disappear over every field: any three distinct
+forgetful maps leave $n-3\ge 3$ unforgotten markings, which fix the
+$\PGL(2,F)$ normalization. Thus the fibres of $G_n(F)$ form a partial linear
+space as soon as fibres have size at least $3$ (i.e.\ $|F|\ge n+1$). Grouping
+fibres into the $n$ fibration classes uses a common-transversal relation on
+disjoint fibres: two disjoint fibres from different classes share at most one
+common transversal when $n\ge 7$ (and at most four when $n=6$), whereas
+adjacent fibres in the same class share $|F|-(n-1)$ common transversals (or
+infinitely many when $F$ is infinite). Once the $n$ fibration classes are
+recovered, a separate partition-preserving induction on $n$
+(Proposition~\ref{prop:stabilizer}) reduces the stabilizer to $n=5$.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Three-regime structure of $G_n(F)$ on $M_{0,n}(F)$ (for finite orders $q\ge n$).}
+\label{tab:regimes}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & Non-fibre cliques & Proved rigidity cutoff & Finite exceptions ($q\ge n$) \\
+\midrule
+$n=4$ & --- & Never rigid ($\Sym(D_F)$) & All $q$ \\
+$n=5$ (Bol $5$-web) & Size $\le 10$ (Thm.~\ref{thm:ten-clique}) & $|F|\ge 14$ ($q=11,13$ cert.) & $q=5,7,8,9$ \\
+$n=6$ (partial linear space) & None & $|F|\ge 10$ ($q=7,9$ cert.) & $q=8$ only \\
+$n\ge 7$ (partial linear space) & None & $|F|\ge n+1$ (size $\ge 3$) & None ($q\ge n+1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The $k$-of-$n$ rigidity threshold.}
+For a $k$-subset $I\subseteq\{1,\dots,n\}$, the subgroup of $S_n\times\Aut(F)$
+preserving $I$ is the \emph{natural semilinear group}
+\[
+  \Gamma_{n,I}(F) := (S_I\times S_{I^c})\times\Aut(F).
+\]
+We say $G_{n,I}(F)$ is \emph{semilinearly rigid} if $\Aut(G_{n,I}(F))$ equals
+the image of $\Gamma_{n,I}(F)$ in $\Sym(M_{0,n}(F))$. Note that when $k=n-2$,
+the group $S_{I^c}\cong C_2$ swaps the two omitted markings, acting as
+inversion $t\mapsto t^{-1}$ in coordinates normalized by placing those two
+markings at $0,\infty$. Thus non-semilinear automorphisms from $\Aut(F^\times)$
+arise precisely when $\Aut(F^\times)$ is not contained in
+$\langle\mathrm{inv}\rangle\times\Aut(F)$.
+
+\begin{theorem}[Partial forgetful-map threshold]\label{thm:k-of-n}
+Let $n\ge 5$, let $I\subseteq\{1,\dots,n\}$ have size $k$, and let $F$ be a
+field with $|F|\ge n$ (so $M_{0,n}(F)$ is nonempty and fibres have size at
+least $2$).
+\begin{enumerate}[label=(\roman*),nosep]
+  \item If $k\le n-3$, then $\Aut(G_{n,I}(F))$ contains a subgroup isomorphic to
+    $\Sym(D_F)$ acting diagonally on the $n-3$ affine coordinates. Whenever
+    $|F|\ge 7$ (finite or infinite), no transposition in this $\Sym(D_F)$ lies
+    in $\Gamma_{n,I}(F)$, so $G_{n,I}(F)$ is not semilinearly rigid.
+  \item If $k=n-2$, then $\Aut(G_{n,I}(F))$ contains a subgroup isomorphic to
+    $\Aut(F^\times)$ acting coordinatewise. Whenever
+    $\Aut(F^\times)\not\subseteq\langle\mathrm{inv}\rangle\times\Aut(F)$ (for
+    example, for $F\in\{\Q,\R,\C\}$, or for every finite field $\F_q$ with
+    $\varphi(q-1)>2[\F_q:\F_p]$, which holds for all prime powers $q\ge 11$
+    except $q=16$), $G_{n,I}(F)$ is not semilinearly rigid.
+  \item If $k=n-1$, then $S_{I^c}=1$ and $\Gamma_{n,I}(F)=S_I\times\Aut(F)$.
+    Whenever $n\ge 7$ with $|F|\ge n+1$, or $n=6$ with $|F|\ge 9$ (or
+    $F\in\{\F_7,\F_8\}$ certified), or $n=5$ with $|F|\ge 9$ (or $F=\F_7$,
+    \cite[Theorem~1.1 and Proposition~8.1]{ContinuationPaper}), every graph
+    isomorphism $G_{n,I}(F)\to G_{n,I}(F')$ forces $F\cong F'$ and is uniquely
+    induced by $S_I\times\Iso(F,F')$.
+  \item If $k=n$, Theorem~\ref{thm:main} holds with group $S_n\times\Iso(F,F')$.
+\end{enumerate}
+\end{theorem}
+
+The small-field qualification in (i)--(ii) is genuine: at $n=5,F=\F_5$,
+$G_{5,2}(\F_5)\cong C_6$ has $\Aut=S_2\times S_3=\Gamma_{5,I}(\F_5)$, and
+$G_{5,3}(\F_5)$ (the triangular prism) has $\Aut=S_3\times C_2=\Gamma_{5,I}(\F_5)$
+because $\Aut(\F_5^\times)=\langle\mathrm{inv}\rangle=S_{I^c}$.
+
+\paragraph{Boundary unification and recognition.}
+Restricting to finite fields with fibres of size at least $2$ ($q\ge n$; for
+$q=n-1$, $G_n(\F_{n-1})$ is nonempty and edgeless, e.g.\ $|V|=2$ for
+$G_5(\F_4)$ and $|V|=6$ for $G_6(\F_5)$), rigidity fails at $n=5$ for
+$q\in\{5,7,8,9\}$ and at $n=6$ uniquely for $q=8$ (Section~\ref{sec:boundary}).
+In Section~\ref{sec:boundary} we separate structural centralizer and involution
+constructions from the computationally certified `nauty` upper bounds. Finally,
+Section~\ref{sec:algorithm} gives a fully specified deterministic $O(|E|\,n^2)$
+adjacency-list recognizer for $G_n(\F_q)$ ($n\ge 6$) with an independent
+$O(|E|\,n)$ coordinate certificate checker.
+
+\paragraph{Related work.}
+In algebraic geometry, Bruno and Mella~\cite{BrunoMella} and Fantechi and
+Massarenti~\cite{FantechiMassarenti} determine $\Aut(\overline{M}_{0,n})=S_n$
+for algebraic morphisms. In web geometry, Pirio~\cite{Pirio2023} studies the
+curvilinear $(n+3)$-webs $\mathcal{W}_{0,n+3}$ induced by the forgetful maps on
+$M_{0,n+3}$ over $\R$ and $\C$ and their abelian relations. In finite geometry,
+Korchm\'aros, Nagy, and Pace~\cite{KNP2013} study linear $k$-nets in $\PG(2,K)$
+and prove that $4$-nets have constant cross-ratio solving $X^2-X+1=0$ while
+linear $5$-nets do not exist in large characteristic; Bol's $5$-web circumvents
+this by using a conic pencil as the fifth family. For $n=5$ and $k=4$, the
+graph $G_{5,4}(F)$ is the projective-frame continuation graph studied
+in~\cite{ContinuationPaper}, whose two-field algebraic core we include
+self-containedly in Section~\ref{sec:algebra}. To our knowledge (with
+MathSciNet not covered in our automated search; see
+Appendix~\ref{sec:verification}), combinatorial automorphism rigidity of the
+forgetful-map graphs $G_n(F)$ on $M_{0,n}(F)$ over finite or arbitrary fields
+has not been established in the literature.
+
+\section{Forgetful-map graphs and the algebraic stabilizer}
+\label{sec:algebra}
+
+Fix $n\ge 5$ and a field $F$, and set $D_F:=F\setminus\{0,1\}$. Represent a
+point $p\in M_{0,n}(F)$ in standard coordinates by the unique representative
+$(0,1,\infty,x_1,\dots,x_{n-3})$ with pairwise distinct $x_j\in D_F$. A
+\emph{fibre} of the $i$th forgetful map $\pi_i:M_{0,n}(F)\to M_{0,n-1}(F)$ is a
+nonempty preimage $\pi_i^{-1}(z)$; it is a clique of $G_n(F)$ of cardinality
+$|F|-(n-2)$ when $F$ is finite (and infinite otherwise). Let $\cP_i$ denote the
+partition of $M_{0,n}(F)$ into fibres of $\pi_i$, and let
+$\cF=\bigcup_{i=1}^n\cP_i$ be the set of all fibres.
+
+\begin{lemma}[Unique agreement]\label{lem:unique-agree}
+For every $n\ge 5$ and every field $F$, two distinct points $p,q\in M_{0,n}(F)$
+satisfy $\pi_i(p)=\pi_i(q)$ for at most one $i\in\{1,\dots,n\}$.
+\end{lemma}
+\begin{proof}
+Suppose $\pi_i(p)=\pi_i(q)$ and $\pi_j(p)=\pi_j(q)$ for $i\ne j$. Since
+$n-2\ge 3$, choose three distinct markings outside $\{i,j\}$ and normalize both
+$p$ and $q$ by sending those three markings to $(0,1,\infty)$. Because neither
+$\pi_i$ nor $\pi_j$ omits these three markings, the normalizing projectivity
+relating $p$ and $q$ in both $\pi_i(p)=\pi_i(q)$ and $\pi_j(p)=\pi_j(q)$ fixes
+$0,1,\infty$ and is therefore the identity. Thus $p$ and $q$ agree on all
+coordinates other than $i$, and also on coordinate $i$ (since $i\ne j$), so
+$p=q$.
+\end{proof}
+
+At $n=5$, writing $(0,1,\infty,x,y)$ with $x,y\in D_F$, $x\ne y$, the five
+forgetful maps to $M_{0,4}(F)=D_F$ take the explicit cross-ratio form
+\begin{equation}\label{eq:five-coords}
+  c_0=x,\qquad c_1=y,\qquad c_2=\frac{x}{y},\qquad
+  c_3=\frac{x-1}{y-1},\qquad c_4=\frac{c_2}{c_3}=\frac{x(y-1)}{y(x-1)},
+\end{equation}
+forgetting respectively $y$, $x$, $1$, $0$, and $\infty$. We now prove
+self-containedly that any bijection preserving the first four partitions is a
+field isomorphism (following~\cite[Lemmas~5.2--5.3]{ContinuationPaper}).
+
+\begin{lemma}[Punctured multiplicativity]\label{lem:isotopy}
+Let $F,F'$ be fields with $|F|\ge 5$, and let $\alpha,\beta,\gamma:D_F\to D_{F'}$
+be bijections such that
+\begin{equation}\label{eq:mult}
+  \frac{\alpha(x)}{\beta(y)} = \gamma\!\left(\frac{x}{y}\right)
+  \qquad\text{for all distinct } x,y\in D_F.
+\end{equation}
+Then $\alpha=\beta=\gamma$ is the restriction of a group isomorphism
+$F^\times\to (F')^\times$.
+\end{lemma}
+\begin{proof}
+For distinct $x,y\in D_F$, we have $\gamma(x/y)\in D_{F'}$, so
+$\alpha(x)\ne\beta(y)$. Putting $y=\beta^{-1}(\alpha(x))$ gives $y=x$, hence
+$\alpha=\beta=:h$. Writing $x=ry$, \eqref{eq:mult} reads
+$h(ry)=\gamma(r)h(y)$ whenever $r,y,ry\ne 1$. Extend $\gamma(1)=1$. For
+$r,s,rs\ne 1$, since $|F^\times|\ge 4$ we may choose
+$y\in F^\times\setminus\{1,s^{-1},(rs)^{-1}\}$, obtaining
+$\gamma(rs)h(y)=h(rsy)=\gamma(r)h(sy)=\gamma(r)\gamma(s)h(y)$, so
+$\gamma(rs)=\gamma(r)\gamma(s)$. For $r\ne 1$, choosing
+$y\in F^\times\setminus\{1,r\}$ gives $h(y)=\gamma(r)\gamma(r^{-1})h(y)$, so
+$\gamma(r^{-1})=\gamma(r)^{-1}$. Thus $\gamma:F^\times\to(F')^\times$ is a
+group isomorphism. Finally, $h(x)/\gamma(x)=A$ is constant on $D_F$, and
+$AD_{F'}=D_{F'}$ forces $A=1$, so $h=\gamma$.
+\end{proof}
+
+\begin{lemma}[Compatibility with translation]\label{lem:field-iso}
+Let $F,F'$ be fields with $|F|\ge 5$. If bijections
+$\alpha,\beta,\gamma,\delta:D_F\to D_{F'}$ satisfy \eqref{eq:mult} together with
+\begin{equation}\label{eq:shift}
+  \frac{\alpha(x)-1}{\beta(y)-1} = \delta\!\left(\frac{x-1}{y-1}\right)
+  \qquad\text{for all distinct } x,y\in D_F,
+\end{equation}
+then $\alpha=\beta=\gamma=\delta$ is the restriction of a unique field
+isomorphism $\chi:F\to F'$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:isotopy} gives $\alpha=\beta=\gamma=\chi$ for a group
+isomorphism $\chi:F^\times\to(F')^\times$. Define $\eta(z):=1-\chi(1-z)$ on
+$D_F$; then $\eta:D_F\to D_{F'}$ is a bijection, and substituting $x=1-z$,
+$y=1-w$ into \eqref{eq:shift} gives $\eta(z)/\eta(w)=\delta(z/w)$. Applying
+Lemma~\ref{lem:isotopy} again yields $\eta=\delta=:\lambda$ for a group
+isomorphism $\lambda:F^\times\to(F')^\times$, so
+\begin{equation}\label{eq:translate}
+  \chi(1-z)+\lambda(z)=1 \qquad (z\in D_F).
+\end{equation}
+In any field, $x^2=1$ only for $x=\pm 1$, so the multiplicative group has an
+element of order $2$ if and only if the characteristic is not $2$, and that
+element is $-1$. Since the group isomorphism $\lambda:F^\times\to(F')^\times$
+preserves the existence or absence of an element of order $2$, we have
+$\lambda(-1)=-1$ in every characteristic (with $-1=1$ in characteristic $2$).
+For $z\in D_F$, put $w=-z/(1-z)\in D_F$, so $1-w=1/(1-z)$. Evaluating
+\eqref{eq:translate} at $w$ and using multiplicativity with $\lambda(-1)=-1$
+gives
+\[
+  \frac{1}{\chi(1-z)}-\frac{\lambda(z)}{\lambda(1-z)}=1.
+\]
+Substituting $\chi(1-z)=1-\lambda(z)\ne 0$ yields
+$1+\lambda(z)/(1-\lambda(z))-\lambda(z)/\lambda(1-z)=1$, whence
+$\lambda(1-z)=1-\lambda(z)=\chi(1-z)$ for all $z\in D_F$, so $\lambda=\chi$.
+Extending $\chi(0)=0$, we have $\chi(1-z)=1-\chi(z)$ for all $z\in F$. For
+$a,b\in F$: if $a+b=0$ then $\chi(a)+\chi(b)=\chi(a)(1+\chi(-1))=0$; otherwise
+$z=b/(a+b)$ gives $\chi(a)+\chi(b)=\chi(a+b)(\chi(1-z)+\chi(z))=\chi(a+b)$.
+Thus $\chi:F\to F'$ is a field isomorphism.
+\end{proof}
+
+\begin{proposition}[Partition-preserving stabilizer for all $n\ge 5$]\label{prop:stabilizer}
+Let $n\ge 5$, let $I\subseteq\{1,\dots,n\}$ have size $k\in\{n-1,n\}$, and let
+$F,F'$ be fields with $|F|\ge n$. Let $\phi:M_{0,n}(F)\to M_{0,n}(F')$ be a
+bijection carrying the set of $k$ fibration partitions $\{\cP_i:i\in I\}$ onto
+$\{\cP'_i:i\in I\}$. Then $F\cong F'$ and $\phi$ is induced by a unique pair
+$(\sigma,\chi)\in S_I\times\Iso(F,F')$.
+\end{proposition}
+\begin{proof}
+Composing $\phi$ with an element of $S_I$ on $M_{0,n}(F')$ (which acts
+faithfully on the $k$ partitions and commutes with field isomorphisms), we may
+assume $\phi(\cP_i)=\cP'_i$ for every $i\in I$; when $k=n-1$, assume without
+loss of generality that the unforgotten marking is $\infty$.
+
+\emph{Base case $n=5$.} Whether $k=4$ or $k=5$, $\phi$ preserves each of the
+first four partitions $c_0,c_1,c_2,c_3$ in \eqref{eq:five-coords}. Because
+$(x,y)=(c_0,c_1)$ determines every vertex, $\phi$ induces bijections
+$\alpha,\beta,\gamma,\delta:D_F\to D_{F'}$ on the fibre labels of
+$c_0,c_1,c_2,c_3$ satisfying \eqref{eq:mult} and \eqref{eq:shift}. By
+Lemma~\ref{lem:field-iso}, $\alpha=\beta=\gamma=\delta=\chi$ for a unique field
+isomorphism $\chi:F\to F'$, and $\phi(x,y)=(\chi(x),\chi(y))$.
+
+\emph{Inductive step $n\ge 6$.} Assume the statement for $n-1$. Because
+$|F|\ge n$, every fibre of $M_{0,n}(F)$ has at least $2$ points, and every
+induced fibre in $M_{0,n-1}(F)$ has cardinality $m\ge 3$ ($m=|F|-(n-3)$ when
+$F$ is finite, and infinite otherwise). Since $\phi$ preserves $\cP_n$
+(forgetting $x_{n-3}$) and $\cP_{n-1}$ (forgetting $x_{n-4}$), it induces
+bijections $\phi_n:M_{0,n-1}(F)\to M_{0,n-1}(F')$ on $\cP_n$ and
+$\phi_{n-1}:M_{0,n-1}(F)\to M_{0,n-1}(F')$ on $\cP_{n-1}$. For each
+$i\in I\setminus\{n\}$, fix an induced $\pi_i$-fibre $U\subset M_{0,n-1}(F)$
+(size $m\ge 3$) and consider the bipartite intersection graph between the $m$
+fibres of $\cP_n$ lying over $U$ and the $m$ fibres of $\cP_i$ lying over the
+corresponding $(n-2)$-configuration: each $\cP_i$-fibre meets every
+$\cP_n$-fibre over $U$ except the unique one where the two forgotten
+coordinates collide, forming a complete bipartite graph $K_{m,m}$ minus a
+perfect matching, which is connected because $m\ge 3$. Hence two fibres
+$L,L'\in\cP_n$ lie in the same induced $\pi_i$-fibre of $M_{0,n-1}(F)$ if and
+only if they lie in the same connected component of the bipartite intersection
+graph between $\cP_n$ and $\cP_i$. Thus $\phi_n$ preserves all $k-1$ induced
+partitions on $M_{0,n-1}(F)$, and likewise $\phi_{n-1}$ preserves all $k-1$
+induced partitions on $\cP_{n-1}$. By induction, $\phi_n$ and $\phi_{n-1}$ act
+coordinatewise by field isomorphisms $\chi,\chi':F\to F'$. Since $n\ge 6$, both
+projections record $x_1$, forcing $\chi'=\chi$ and
+$\phi(x_1,\dots,x_{n-3})=(\chi(x_1),\dots,\chi(x_{n-3}))$. Uniqueness is
+immediate since $\chi$ is determined on $D_F$ and $\sigma$ is determined by its
+action on the $k$ partitions.
+\end{proof}
+
+\section{The critical regime \texorpdfstring{$n=5$}{n=5} (Bol's \texorpdfstring{$5$}{5}-web)}
+\label{sec:n5}
+
+At $n=5$, the five forgetful maps \eqref{eq:five-coords} define the Bol
+$5$-web graph $G_5(F)$. A clique of $G_5(F)$ not contained in a single fibre is
+called a \emph{non-fibre clique} (in particular, any non-fibre clique has size
+at least $3$, since every edge lies in a fibre).
+
+\begin{theorem}[Ten-clique bound for $G_5(F)$]\label{thm:ten-clique}
+Let $F$ be any field, and let $C$ be a non-fibre clique of $G_5(F)$. Then
+$|C|\le 10$, and $10$ is attained over every field of characteristic $\ne 2,3$
+containing a primitive cube root of unity $\omega$ ($\omega^2+\omega+1=0$).
+
+Moreover, if $C$ contains four points on some fibre $L$, then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item $|C|\le 7$ if $\mathrm{char}\,F=2$ and $\omega\in F$ (attained at $\F_{16}$);
+  \item $|C|\le 7$ if $\mathrm{char}\,F=3$ (attained at $\F_{27}$);
+  \item $|C|\le 6$ if $\mathrm{char}\,F\ne 2,3$ and $\omega\notin F$ (attained at $\F_{11},\F_{17}$);
+  \item $|C|\le 5$ if $\mathrm{char}\,F=2$ and $\omega\notin F$ (attained at $\F_8$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first show that $|C|\ge 11$ forces a $4$-point fibre, then bound every
+clique containing a $4$-point fibre across all characteristics.
+
+\emph{Step 1: Existence of a $4$-point fibre when $|C|\ge 11$.}
+For any fibre $L$ and any $P\in C\setminus L$, each point of $C\cap L$ is
+adjacent to $P$ via one of the other four fibrations. By
+Lemma~\ref{lem:unique-agree}, distinct points of $C\cap L$ use distinct
+fibrations, so $|C\cap L|\le 4$. If every fibre meets $C$ in at most $3$
+points, then fixing $v\in C$, the five fibres through $v$ partition
+$C\setminus\{v\}$ into five sets of size at most $2$, giving $|C|\le 11$. If
+$|C|=11$, then every fibre through every $v\in C$ meets $C$ in exactly $3$
+points; double counting incidences $(v,L)$ with $v\in C\cap L$ yields
+$5\cdot 11=55\equiv 1\pmod 3$, a contradiction. Thus $|C|\ge 11$ forces a fibre
+$L$ with $|C\cap L|=4$.
+
+\emph{Step 2: Chasles's theorem and permutation encoding.}
+Suppose $L$ is a fibre with $|C\cap L|=4$. By $S_5$-transitivity, assume $L$ is
+the fibre $c_0=a$ ($a\in D_F$), with $C\cap L=\{(a,y_1),(a,y_2),(a,y_3),(a,y_4)\}$.
+Fix $P=(x_0,y_0)\in C\setminus L$ (so $x_0,y_0\in D_F$, $x_0\ne y_0$,
+$x_0\ne a$). The four fibrations $c_1,c_2,c_3,c_4$ project $P$ onto $L$ at the
+four distinct points
+\begin{equation}\label{eq:proj}
+  y_1=y_0,\qquad
+  y_2=\frac{a y_0}{x_0},\qquad
+  y_3=1+\frac{(a-1)(y_0-1)}{x_0-1},\qquad
+  y_4=\frac{a y_0(x_0-1)}{a x_0 - a y_0 + x_0 y_0 - x_0}.
+\end{equation}
+Since $(a,y_i)\in M_{0,5}(F)$ are legal, $y_1,\dots,y_4\in D_F\setminus\{a\}$
+and every denominator in \eqref{eq:proj} is nonzero. Direct algebraic
+simplification (geometrically, Chasles's theorem on the conic through the frame
+and $P$) yields the cross-ratio identity
+\begin{equation}\label{eq:chasles}
+  (y_1,y_2;y_3,y_4) = \frac{(y_1-y_3)(y_2-y_4)}{(y_1-y_4)(y_2-y_3)} = a,
+\end{equation}
+independent of $(x_0,y_0)$. Each outside point $Q=(x,y)\in C\setminus L$
+induces a permutation $\pi_Q\in S_4$ satisfying
+$(y_1(Q),y_2(Q),y_3(Q),y_4(Q))=(y_{\pi_Q(1)},y_{\pi_Q(2)},y_{\pi_Q(3)},y_{\pi_Q(4)})$.
+Because $y=y_1(Q)$ and $x=a\,y_1(Q)/y_2(Q)$, the permutation $\pi_Q$ determines
+$Q$ uniquely. By \eqref{eq:chasles}, $(y_1(Q),y_2(Q);y_3(Q),y_4(Q))=a$ as well,
+so $\pi_Q\in\Stab_{S_4}(a)$ for every $Q\in C\setminus L$.
+
+\emph{Step 3: The $V_4$-coset lemma.}
+Let $V_4=\{\mathrm{id},\sigma_1,\sigma_2,\sigma_3\}\trianglelefteq S_4$ be the
+Klein four-group, where $\sigma_1=(12)(34)$, $\sigma_2=(13)(24)$, and
+$\sigma_3=(14)(23)$. For each $\sigma_i$, putting $y=y_{\sigma_i(1)}$ and
+$x=a\,y/y_{\sigma_i(2)}$, the condition $y_3(Q_{\sigma_i})=y_{\sigma_i(3)}$
+clears denominators to $(x-1)(y_{\sigma_i(3)}-1)-(a-1)(y-1)=0$. Factoring out
+the strictly nonzero legality factors $a$, $a-1$, $x_0-a$, $x_0-y_0$, $y_0-1$,
+and the denominators of \eqref{eq:proj} leaves the three equations
+\begin{equation}\label{eq:v4}
+  \sigma_1:\; x_0=y_0^2,\qquad
+  \sigma_2:\; 1-x_0=(1-y_0)^2,\qquad
+  \sigma_3:\; x_0(2y_0-1)=y_0^2.
+\end{equation}
+If $\mathrm{char}\,F\ne 2$, any two equations in \eqref{eq:v4} imply
+$2y_0(y_0-1)=0$ or $2y_0(y_0-1)^2=0$, contradicting $y_0\in D_F$. If
+$\mathrm{char}\,F=2$, all three equations reduce to $x_0=y_0^2$. Since
+$\sigma_i$ is a derangement, $Q_{\sigma_i}$ and $P$ agree in none of
+$c_1,\dots,c_4$, so adjacency in $C$ forces $x(Q_{\sigma_i})=x_0$. Substituting
+$x_0=y_0^2$ into $x(Q_{\sigma_i})-x_0$ in characteristic $2$ gives the three
+exact identities
+\begin{equation}\label{eq:char2-dx}
+  x(Q_{\sigma_1})-x_0 = \frac{(a+y_0^2)^2}{y_0^2},\quad
+  x(Q_{\sigma_2})-x_0 = \frac{(a+y_0^2)^2}{(y_0+1)^2},\quad
+  x(Q_{\sigma_3})-x_0 = \frac{(a+y_0^2)^2}{(a+y_0)^2},
+\end{equation}
+where $a+y_0\ne 0$ follows from the legality of $y_4$ in \eqref{eq:proj}
+(substituting $x_0=y_0^2$ modulo $2$ into the denominator of $y_4$ yields
+$y_0(y_0+1)(a+y_0)\ne 0$). Thus all three expressions in \eqref{eq:char2-dx}
+are strictly nonzero because $x_0=y_0^2\ne a$ and $y_0\in D_F$.
+
+Since $V_4$ is normal in $S_4$, replacing $P$ by any member of a coset
+$V_4\pi$ shows that each $V_4$-coset in $\Stab_{S_4}(a)$ contributes at most
+$2$ points to $C\setminus L$ when $\mathrm{char}\,F\ne 2$, and at most $1$
+point when $\mathrm{char}\,F=2$.
+
+\emph{Step 4: Case split by $\Stab_{S_4}(a)$.}
+The stabilizer $\Stab_{S_4}(a)$ of the cross-ratio $a\in D_F$ has four cases:
+\begin{itemize}[nosep]
+  \item \emph{Generic $a$} ($a^2-a+1\ne 0$, and if $\mathrm{char}\,F\ne 2$
+    also $a\notin\{-1,2,1/2\}$): $\Stab_{S_4}(a)=V_4$ ($1$ coset), giving
+    $|C|\le 4+2=6$ ($\mathrm{char}\,F\ne 2$) and $|C|\le 4+1=5$
+    ($\mathrm{char}\,F=2$).
+  \item \emph{Equianharmonic $a$} ($a^2-a+1=0$, $\mathrm{char}\,F\ne 3$):
+    $\Stab_{S_4}(a)=A_4$ ($3$ cosets of $V_4$), giving $|C|\le 4+6=10$
+    ($\mathrm{char}\,F\ne 2$) and $|C|\le 4+3=7$ ($\mathrm{char}\,F=2$).
+  \item \emph{Harmonic $a$} ($a\in\{-1,2,1/2\}$, $\mathrm{char}\,F\ne 2,3$):
+    by $S_3$-symmetry of cross-ratios, take $a=-1$, so $\Stab_{S_4}(-1)=D_4$
+    ($2$ cosets of $V_4$). Its two transpositions $(12)$ and $(34)$ have two
+    fixed points and cannot occur by Lemma~\ref{lem:unique-agree}. The double
+    transposition $\sigma_1=(12)(34)$ is a derangement requiring
+    $x(Q_{\sigma_1})-x_0=-(x_0-1)(x_0+1)/x_0=0$, impossible since
+    $x_0\notin\{1,-1\}$. The two $4$-cycles $(1324)$ and $(1423)$ both force
+    $x_0=y_0^2$, which is incompatible with $\sigma_2$ and $\sigma_3$ by
+    Step~3; substituting $x_0=y_0^2$ into $x(Q)-x_0=0$ for these two $4$-cycles
+    yields $y_0^2+2y_0-1=0$ and $y_0^2-2y_0-1=0$ respectively, whose difference
+    is $4y_0\ne 0$. Hence at most one non-identity element of $D_4$ can coexist
+    with $P$, giving $|C|\le 4+2=6$.
+  \item \emph{Characteristic $3$, $a=-1=2$}: $\Stab_{S_4}(-1)=S_4$. Clearing
+    denominators in $y_3(Q_\pi)=y_{\pi(3)}$ modulo $3$ partitions the $23$
+    non-identity elements of $S_4$ as listed in Table~\ref{tab:char3}: the six
+    transpositions give $\pm 1=0$ (and are also excluded by
+    Lemma~\ref{lem:unique-agree}); the eight $3$-cycles fall into four pairs
+    $T_1,\dots,T_4$; and the nine derangements fall into three triples
+    $D_1,D_2,D_3$. Direct substitution modulo $3$ shows that every pairwise
+    intersection $T_i\cap T_j$ ($i\ne j$), $D_i\cap D_j$ ($i\ne j$), and all
+    twelve intersections $T_i\cap D_j$ yield only illegal values ($x_0$ or
+    $y_0$ in $\{0,1\}$, or $x_0=-1$). Within $D_1$, the exact same
+    $x(Q)-x_0$ calculation as in the harmonic case above (valid modulo $3$,
+    since $4y_0\equiv y_0\ne 0\pmod 3$) excludes $(12)(34)$ and allows at most
+    one of $(1324),(1423)$; by $S_3$-symmetry of $D_1,D_2,D_3$, each triple
+    $D_j$ contributes at most $1$ point. Therefore
+    $|C\setminus L|\le 1+\max(2,1)=3$, giving $|C|\le 4+3=7$.
+\end{itemize}
+Combining Step~1 with Step~4 proves $|C|\le 10$ unconditionally for every field
+$F$, together with claims (i)--(iv) for every clique meeting a fibre in four
+points.
+
+\begin{table}[t]
+\centering\small
+\caption{Partition of $S_4\setminus\{\mathrm{id}\}$ modulo $3$ at $a=-1$ in Theorem~\ref{thm:ten-clique}.}
+\label{tab:char3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Class & Reduced equation mod $3$ & Permutations in $S_4$ \\
+\midrule
+Transpositions & $\pm 1=0$ (impossible) & $(12),(13),(14),(23),(24),(34)$ \\
+$T_1$ & $y_0+1=0$ & $(234),(243)$ \\
+$T_2$ & $x_0+y_0=0$ & $(134),(143)$ \\
+$T_3$ & $x_0+y_0+1=0$ & $(124),(142)$ \\
+$T_4$ & $x_0y_0+x_0+y_0=0$ & $(123),(132)$ \\
+$D_1$ & $x_0-y_0^2=0$ & $(12)(34),(1324),(1423)$ \\
+$D_2$ & $x_0+y_0^2+y_0=0$ & $(13)(24),(1234),(1432)$ \\
+$D_3$ & $x_0y_0+x_0+y_0^2=0$ & $(14)(23),(1243),(1342)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Step 5: Sharpness.}
+Over $\Q(\omega)$ ($\omega^2+\omega+1=0$), Table~\ref{tab:ten-clique} lists
+ten points together with all five coordinates \eqref{eq:five-coords}.
+Inspecting the table confirms three separate conditions for reduction to a
+field $F$ containing a primitive cube root of unity $\omega$:
+(1)~the only denominator is $3$, requiring $\mathrm{char}\,F\ne 3$;
+(2)~every coordinate $x,y$ and difference $x-1,y-1,x-y$ has norm in $\{1,3\}$
+over $\Q(\omega)$, so all ten points remain legal in $M_{0,5}(F)$ whenever
+$\mathrm{char}\,F\ne 3$; and
+(3)~pairwise differences between the ten points have norms supported only at
+$\{2,3\}$ (e.g.\ $(-\omega)-\omega=-2\omega$), so all ten points remain
+distinct whenever $\mathrm{char}\,F\ne 2,3$. Under $\mathrm{char}\,F\ne 2,3$,
+Table~\ref{tab:ten-clique} shows directly that every pair agrees in exactly one
+coordinate, with fibre-size profile $[4,2,2,2]$ in every coordinate. The finite
+attainments in (i)--(iv) are reported in the computational certificates
+(Appendix~\ref{sec:verification}).
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\caption{Explicit $10$-clique over $\Q(\omega)$ ($\omega^2+\omega+1=0$) and its five coordinates \eqref{eq:five-coords}.}
+\label{tab:ten-clique}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Point & $c_0=x$ & $c_1=y$ & $c_2=x/y$ & $c_3=(x-1)/(y-1)$ & $c_4=c_2/c_3$ \\
+\midrule
+$P_1$ & $-\omega$ & $\omega+1$ & $-\omega-1$ & $\omega$ & $\omega$ \\
+$P_2$ & $-\omega$ & $-\omega-1$ & $\omega+1$ & $(\omega+2)/3$ & $\omega+2$ \\
+$P_3$ & $-\omega$ & $(1-\omega)/3$ & $1-\omega$ & $\omega+2$ & $-\omega$ \\
+$P_4$ & $-\omega$ & $1-\omega$ & $(1-\omega)/3$ & $-\omega$ & $(\omega+2)/3$ \\
+$P_5$ & $\omega$ & $\omega+1$ & $\omega+1$ & $\omega+2$ & $(\omega+2)/3$ \\
+$P_6$ & $\omega$ & $-\omega-1$ & $-\omega-1$ & $-\omega$ & $-\omega$ \\
+$P_7$ & $(\omega+2)/3$ & $\omega+1$ & $(1-\omega)/3$ & $(\omega+2)/3$ & $-\omega$ \\
+$P_8$ & $(\omega+2)/3$ & $(1-\omega)/3$ & $\omega+1$ & $-\omega$ & $\omega$ \\
+$P_9$ & $\omega+2$ & $1-\omega$ & $\omega+1$ & $\omega$ & $-\omega$ \\
+$P_{10}$ & $\omega+2$ & $\omega+1$ & $1-\omega$ & $-\omega$ & $\omega+2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Fibration-class recovery for $G_5(F)$]\label{lem:n5-partitions}
+Let $|F|\ge 8$, and let $D_5$ be the disjointness graph on the set $\cF$ of
+fibres of $G_5(F)$. For each fibration class $\cP_i$ and distinct
+$A,B\in\cP_i$,
+\[
+  \cP_i = \{A,B\} \cup \bigl(N_{D_5}(A)\cap N_{D_5}(B)\bigr).
+\]
+The edge closures $\{A,B\}\cup(N_{D_5}(A)\cap N_{D_5}(B))$ that are cliques of
+$D_5$ with more than five members are exactly $\cP_0,\dots,\cP_4$.
+\end{lemma}
+\begin{proof}
+By $S_5$ $2$-transitivity on the five fibrations, any fibre $A\notin\cP_i$ is
+disjoint from exactly one member of $\cP_i$ (for $x=a$ and $y=b$, disjointness
+holds if and only if $b=a$). All members of $\cP_i$ are pairwise disjoint,
+giving the closure formula. Any clique of $D_5$ meeting two distinct classes
+has size at most $5$ (choose $A,B$ in distinct classes; $A$ admits at most one
+fibre from each class other than its own, and $B$ admits at most one from $A$'s
+class). Since $|\cP_i|=|F|-2>5$ for $|F|\ge 8$, the cliques of size $>5$ among
+edge closures are precisely $\cP_0,\dots,\cP_4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $n=5$]
+Let $\phi:G_5(F)\to G_5(F')$ be a graph isomorphism. If $|F|\ge 14$, vertex
+cardinality forces $|F'|\ge 14$ (infinite if $F$ is infinite, or $q'=q\ge 14$
+from $(q'-2)(q'-3)=(q-2)(q-3)$). Every fibre has size $|F|-3>10$ (or is
+infinite). By Theorem~\ref{thm:ten-clique}, the fibres of $G_5(F)$ and
+$G_5(F')$ are intrinsically the maximal cliques with more than $10$ vertices,
+so $\phi$ maps $\cF$ onto $\cF'$. Lemma~\ref{lem:n5-partitions} then shows that
+$\phi$ carries $\{\cP_0,\dots,\cP_4\}$ onto $\{\cP'_0,\dots,\cP'_4\}$, and
+Proposition~\ref{prop:stabilizer} completes the proof. For
+$F\in\{\F_{11},\F_{13}\}$, vertex cardinality forces $F'\cong F$ and finite
+certification (Appendix~\ref{sec:verification}) verifies
+$|\Aut(G_5(\F_q))|=120$.
+\end{proof}
+
+\section{The partial-linear-space regime \texorpdfstring{$n\ge 6$}{n>=6} and the \texorpdfstring{$k$-of-$n$}{k-of-n} threshold}
+\label{sec:n6}
+
+When $n\ge 6$, non-fibre cliques disappear completely.
+
+\begin{lemma}[No non-fibre triangles]\label{lem:no-triangles}
+For every $n\ge 6$, every $I\subseteq\{1,\dots,n\}$, and every field $F$, every
+triangle of $G_{n,I}(F)$ lies in a single fibre. Consequently, whenever
+$|F|\ge n+1$, the fibres of $G_{n,I}(F)$ form a partial linear space: they are
+exactly the maximal cliques of size at least $3$, and every edge $uv$ lies in
+the unique fibre $\{u,v\}\cup(N(u)\cap N(v))$.
+\end{lemma}
+\begin{proof}
+Suppose $p,q,r\in M_{0,n}(F)$ form a triangle not contained in a single fibre.
+By Lemma~\ref{lem:unique-agree}, the three edges $pq$, $pr$, $qr$ must belong
+to three distinct forgetful maps $\pi_i,\pi_j,\pi_k$. Since $n-3\ge 3$, choose
+three markings outside $\{i,j,k\}$ and normalize $p,q,r$ by sending those three
+markings to $(0,1,\infty)$. Because none of $\pi_i,\pi_j,\pi_k$ forgets these
+three markings, $\pi_i(p)=\pi_i(q)$ forces $p$ and $q$ to agree on every
+coordinate except $i$; $\pi_j(p)=\pi_j(r)$ gives $p_i=r_i$; and
+$\pi_k(q)=\pi_k(r)$ gives $r_i=q_i$. Thus $p_i=q_i$ as well, so $p=q$, a
+contradiction. When $|F|\ge n+1$, every fibre has size $|F|-(n-2)\ge 3$, so
+fibres are precisely the maximal cliques of size at least $3$.
+\end{proof}
+
+To group the recovered fibres $\cF$ into the $k$ fibration classes $\cP_i$ when
+$n\ge 6$, call a fibre $M\in\cF$ a \emph{common transversal} of two disjoint
+fibres $L,L'\in\cF$ if $M$ intersects both $L$ and $L'$.
+
+\begin{lemma}[Common-transversal axis recovery]\label{lem:transversals}
+Let $n\ge 6$, let $I\subseteq\{1,\dots,n\}$ have size $k\in\{n-1,n\}$, and let
+$F$ be a field with $|F|\ge n$. Let $L,L'\in\cF$ be two disjoint fibres of
+$G_{n,I}(F)$.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item If $L\in\cP_i$ and $L'\in\cP_j$ with $i\ne j$, then $L$ and $L'$ have
+    at most $1$ common transversal when $n\ge 7$, and at most $k-2$ common
+    transversals when $n=6$.
+  \item If $L,L'\in\cP_i$ lie in the same class, then $L$ and $L'$ have a
+    common transversal if and only if their projections
+    $\pi_i(L),\pi_i(L')\in M_{0,n-1}(F)$ are adjacent in $G_{n-1,I\setminus\{i\}}(F)$,
+    in which case the number of common transversals is $|F|-(n-1)\ge 1$ when
+    $F$ is finite, and infinite when $F$ is infinite.
+\end{enumerate}
+Set $\tau:=1$ if $n\ge 7$ and $\tau:=k-2$ if $n=6$, and define $L\sim L'$ when
+$L,L'$ are disjoint and share more than $\tau$ common transversals. Whenever
+$F$ is infinite or $|F|-(n-1)>\tau$ (i.e.\ $|F|\ge n+1$ for $n\ge 7$,
+$|F|\ge 10$ for $(n,k)=(6,6)$, and $|F|\ge 9$ for $(n,k)=(6,5)$), the connected
+components of $(\cF,\sim)$ are exactly the $k$ fibration classes
+$\{\cP_i:i\in I\}$.
+\end{lemma}
+\begin{proof}
+For (i), suppose $M\in\cP_m$ meets both $L\in\cP_i$ and $L'\in\cP_j$ ($i\ne j$).
+We cannot have $m=i$ (else $M=L$, contradicting $L\cap L'=\emptyset$) or $m=j$,
+so $m\in I\setminus\{i,j\}$ ($k-2$ choices). Because $n-3\ge 3$, normalize
+three markings outside $\{i,j,m\}$ to $(0,1,\infty)$; let $(z_r)_{r\ne i}$ be
+the fixed coordinates of $L$ and $(w_r)_{r\ne j}$ those of $L'$. Because $M$
+varies only coordinate $m$, we must have $z_r=w_r$ for all
+$r\notin\{i,j,m\}$, while $L\cap M$ takes $i$-coordinate $w_i$ and $L'\cap M$
+takes $j$-coordinate $z_j$, uniquely determining $M\in\cP_m$. Thus there is at
+most one common transversal per class $m\in I\setminus\{i,j\}$, giving at most
+$k-2$ in total. When $n\ge 7$, if two distinct classes
+$m_1,m_2\in I\setminus\{i,j\}$ both supply common transversals $M_1,M_2$, then
+$n-4\ge 3$ markings outside $\{i,j,m_1,m_2\}$ fix $\PGL(2,F)$; agreement on
+$m_1$ (via $M_2$) and $m_2$ (via $M_1$) gives $z_r=w_r$ for all
+$r\notin\{i,j\}$. Moreover, $w_i$ is distinct from all $z_r$ ($r\ne i,m_1$)
+because $L\cap M_1$ is legal, and distinct from $z_{m_1}=w_{m_1}$ because
+$L'$ is legal; similarly $z_j$ is distinct from all $z_r$ ($r\ne i,j$) and from
+$w_i$ (because $L'\cap M_1$ is legal). Hence setting coordinate $i$ to $w_i$
+and coordinate $j$ to $z_j$ produces a legal configuration in $L\cap L'$,
+contradicting disjointness.
+
+For (ii), if $M\in\cP_j$ ($j\in I\setminus\{i\}$) meets $L,L'\in\cP_i$ at
+points $p\in L\cap M$ and $p'\in L'\cap M$, then $\pi_j(p)=\pi_j(p')$, so
+forgetting both $i$ and $j$ yields the same $(n-2)$-configuration, making
+$\pi_i(L)$ and $\pi_i(L')$ adjacent in $G_{n-1,I\setminus\{i\}}(F)$. Conversely,
+if $\pi_i(L)$ and $\pi_i(L')$ agree after forgetting $j\in I\setminus\{i\}$,
+normalize so that $L$ fixes $(z_r)_{r\ne i}$ and $L'$ fixes $(z_r)_{r\ne i,j}$
+with $z'_j\ne z_j$. The forbidden set $\{z_r:r\ne i\}\cup\{z'_j\}$ has size
+$(n-1)+1=n$. For every $t\in\PP^1(F)$ outside these $n$ points, the
+$\cP_j$-fibre with $i$-coordinate $t$ meets both $L$ and $L'$, giving
+$(|F|+1)-n=|F|-(n-1)$ common transversals (and no other class $m\ne j$ can
+supply a common transversal, since $n-3\ge 3$ markings outside $\{i,j,m\}$
+would force $z_j=z'_j$).
+
+When $F$ is infinite or $|F|-(n-1)>\tau$, $L\sim L'$ holds if and only if
+$L,L'\in\cP_i$ for some $i\in I$ and $\pi_i(L),\pi_i(L')$ are adjacent in
+$G_{n-1,I\setminus\{i\}}(F)$. Since $|I\setminus\{i\}|=k-1\ge n-2$, at most one
+marking of $M_{0,n-1}(F)$ lies outside $I\setminus\{i\}$; normalizing that
+marking (if any) to $\infty$ and two other markings to $0,1$ ensures that every
+one of the $n-4$ affine coordinates corresponds to an available forgetful map
+in $I\setminus\{i\}$. Because $|F|\ge n+1$, any two $(n-4)$-tuples of distinct
+elements of $D_F$ can be connected by changing one coordinate at a time (at
+each step avoiding at most $n-3$ forbidden elements in $D_F$, whereas
+$|D_F|\ge n-1>n-3$), so $G_{n-1,I\setminus\{i\}}(F)$ is connected. Thus the
+connected components of $(\cF,\sim)$ are precisely $\{\cP_i:i\in I\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $n\ge 6$ and Theorem~\ref{thm:k-of-n}]
+Let $n\ge 6$, $k\in\{n-1,n\}$, and let $\phi:G_{n,I}(F)\to G_{n,I}(F')$ be a
+graph isomorphism under the hypotheses of Theorem~\ref{thm:main} or
+Theorem~\ref{thm:k-of-n}(iii). Vertex cardinality $|M_{0,n}(F)|=\prod_{j=2}^{n-2}(|F|-j)$
+(strictly increasing in $|F|$ for $|F|\ge n$) forces $|F'|=|F|$ if $F$ is
+finite and $F'$ infinite if $F$ is infinite. Lemma~\ref{lem:no-triangles}
+recovers $\cF$ and $\cF'$, Lemma~\ref{lem:transversals} recovers the $k$
+fibration classes $\{\cP_i:i\in I\}$ and $\{\cP'_i:i\in I\}$, and
+Proposition~\ref{prop:stabilizer} yields $F\cong F'$ and the unique pair
+$(\sigma,\chi)\in S_I\times\Iso(F,F')$. (The remaining finite orders
+$G_6(\F_7),G_6(\F_9),G_{6,5}(\F_7),G_{6,5}(\F_8)$ are certified
+computationally in Appendix~\ref{sec:verification}; $G_{5,4}(F)$ is proved
+in~\cite[Theorem~1.1]{ContinuationPaper}.)
+
+For Theorem~\ref{thm:k-of-n}(i), when $k\le n-3$ and $|F|\ge n$, choose $I$ to
+omit $0,1,\infty$. Then $G_{n,I}(F)$ joins $(x_1,\dots,x_{n-3})$ and
+$(y_1,\dots,y_{n-3})$ when they agree on all coordinates except one in $I$; any
+bijection $\psi\in\Sym(D_F)$ acting diagonally
+$(x_1,\dots,x_{n-3})\mapsto(\psi(x_1),\dots,\psi(x_{n-3}))$ is a graph
+automorphism, and acts faithfully because $|F|\ge n$ makes every coordinate
+value occur. Suppose an element $g=(\sigma,\chi)\in\Gamma_{n,I}(F)$ induces
+this diagonal action for some $\psi\in\Sym(D_F)$. If $\sigma$ moved any affine
+index $j\in\{4,\dots,n\}$ to another affine index $j'\ne j$, then varying $x_j$
+alone would vary the $j'$th coordinate of $g(x_1,\dots,x_{n-3})$ rather than
+the $j$th; if $\sigma$ moved $j$ into $\{1,2,3\}$, then varying $x_j$ alone
+would alter the $\PGL(2,F)$ normalization and move all remaining affine
+coordinates ($n-3\ge 2$). Both contradict a diagonal action. Hence $\sigma$
+fixes $\{4,\dots,n\}$ pointwise and permutes only $\{1,2,3\}$, so
+$\psi(t)=\mu(\chi(t))$ on $D_F$ for one of the six anharmonic M\"obius maps
+$\mu\in S_3$ and some $\chi\in\Aut(F)$.
+
+Now let $|F|\ge 7$. For finite $F=\F_{p^e}$, the image of $S_3\times\Aut(F)$ in
+$\Sym(D_F)$ has size at most $6e<6q<(q-2)!=|\Sym(D_F)|$, so $\Sym(D_F)$ is not
+contained in $\Gamma_{n,I}(F)$ (and in fact no transposition $\tau=(a\,b)$ can
+equal $\mu\circ\chi$ when $q\ge 7$, by the following argument for infinite $F$,
+or by checking $q=7$ directly). For infinite $F$, let $\tau=(a\,b)\in\Sym(D_F)$
+be any transposition, and suppose $\mu(\chi(t))=\tau(t)$ on $D_F$. Then
+$\mu(\chi(t))=t$ on the cofinite set $S:=D_F\setminus\{a,b\}$. If
+$\mu=\mathrm{id}$, the fixed subfield $F^\chi$ omits at most $2$ elements of
+the infinite field $F$, impossible because any proper subfield has additive
+index at least $2$ and omits infinitely many elements; thus $\chi=\mathrm{id}\ne\tau$.
+If $\mu\ne\mathrm{id}$, then $\chi(t)=\mu^{-1}(t)$ on $S$, forcing $\mu^{-1}$
+to satisfy both additivity $\mu^{-1}(x+y)=\mu^{-1}(x)+\mu^{-1}(y)$ and
+multiplicativity $\mu^{-1}(xy)=\mu^{-1}(x)\mu^{-1}(y)$ whenever $x,y,x+y,xy\in S$.
+Each of the five non-identity maps $\mu^{-1}\in\{1-t,\,t^{-1},\,(1-t)^{-1},\,1-t^{-1},\,t/(t-1)\}$
+fails additivity at cofinitely many pairs $(x,y)\in S^2$ (for $1-t$,
+$1-(x+y)=(1-x)+(1-y)$ gives $1=0$; for $t^{-1}$, $(x+y)^{-1}=x^{-1}+y^{-1}$
+gives $x^2+xy+y^2=0$, at most two $y$ per $x$; and similarly for the remaining
+three fractional linear maps). Hence $\tau\notin\Gamma_{n,I}(F)$.
+
+For Theorem~\ref{thm:k-of-n}(ii), when $k=n-2$ and $|F|\ge n$, choose $I$ to
+omit $0$ and $\infty$ (so $I$ forgets $1$ and $x_1,\dots,x_{n-3}$). Let
+$\psi\in\Aut(F^\times)$ be any multiplicative group automorphism (so
+$\psi(1)=1$ and $\psi(D_F)=D_F$). Acting coordinatewise
+$(x_1,\dots,x_{n-3})\mapsto(\psi(x_1),\dots,\psi(x_{n-3}))$ acts faithfully and
+preserves agreement after forgetting any $x_j$; after forgetting $1$,
+normalizing $(0,\infty,x_1,\dots,x_{n-3})$ by $t\mapsto t/x_1$ gives
+$(0,\infty,1,x_2/x_1,\dots,x_{n-3}/x_1)$, and multiplicativity gives
+$\psi(x_j)/\psi(x_1)=\psi(x_j/x_1)$, preserving the last forgetful map as well.
+Within $\Gamma_{n,I}(F)=(S_I\times S_{I^c})\times\Aut(F)$, the subgroup fixing
+every partition in $I$ is $S_{I^c}\times\Aut(F)=\langle\mathrm{inv}\rangle\times\Aut(F)$
+(where swapping $0\leftrightarrow\infty$ acts as $t\mapsto t^{-1}$). Hence
+whenever $\Aut(F^\times)\not\subseteq\langle\mathrm{inv}\rangle\times\Aut(F)$,
+$G_{n,I}(F)$ admits non-semilinear automorphisms.
+\end{proof}
+
+\section{The small-order boundary}
+\label{sec:boundary}
+
+Restricting to finite fields with fibres of size at least $2$ ($q\ge n$),
+Table~\ref{tab:boundary} reports the complete finite boundary below our proved
+thresholds for $n=5$ and $n=6$, together with the $q=n$ check at $n=7$. (At
+$q=n-1$, $G_n(\F_{n-1})$ is nonempty and edgeless, with $|V|=(n-3)!$.)
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Reported small-order boundary for $G_5(\F_q)$, $G_6(\F_q)$, and $G_7(\F_7)$ ($q\ge n$; upper bounds certified via \texttt{nauty}).}
+\label{tab:boundary}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Graph & $|V|$ & $|\Aut|$ & $|S_n\times\Aut(\F_q)|$ & Idx & Structural mechanism \\
+\midrule
+$G_5(\F_5)$ & $6$ & $720$ & $120$ & $6$ & Complete graph $K_6$ ($\Aut=S_6$) \\
+$G_5(\F_7)$ & $20$ & $240$ & $120$ & $2$ & $S_5/D_3$, $N/H\cong C_2$ (10 shared fibres) \\
+$G_5(\F_8)$ & $30$ & $720$ & $360$ & $2$ & $S_5/V_4$, $N/H\cong S_3$ (0 shared fibres) \\
+$G_5(\F_9)$ & $42$ & $480$ & $240$ & $2$ & Piecewise Frobenius (5 shared fibres $c_i=-1$) \\
+$G_5(\F_{11}),G_5(\F_{13})$ & $72,110$ & $120,120$ & $120,120$ & $1$ & Rigid \\
+\midrule
+$G_6(\F_7)$ & $60$ & $720$ & $720$ & $1$ & Rigid \\
+$G_6(\F_8)$ & $120$ & $4320$ & $2160$ & $2$ & $S_6/S_3^{\mathrm{reg}}$, $N/H\cong S_3$; $6(J_6-I_6)$ duality \\
+$G_6(\F_9)$ & $210$ & $1440$ & $1440$ & $1$ & Rigid \\
+\midrule
+$G_7(\F_7)$ & $120$ & $5040$ & $5040$ & $1$ & Rigid (triangle-free $7$-regular at $q=n$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We separate the structural group-theoretic origin of the extra symmetries from
+the computational verification that they preserve adjacency and exhaust the
+full automorphism groups.
+
+\begin{proposition}[Transitive normalizer quotients]\label{prop:normalizer-tower}
+Suppose $S_n$ acts transitively on $M_{0,n}(\F_q)$, so that
+$M_{0,n}(\F_q)\cong S_n/H$ where $H\le S_n$ is the $\PGL(2,q)$-stabilizer of an
+$n$-subset of $\PP^1(\F_q)$. Then the centralizer of the left $S_n$-action in
+$\Sym(M_{0,n}(\F_q))$ is isomorphic to $N_{S_n}(H)/H$. Specifically:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For $q=7,n=5$: $H\cong D_3$ (order $6$), embedded in $S_5$ as the
+    stabilizer of $\{0,\infty,1,2,4\}\subset\PP^1(\F_7)$ (generated by
+    $t\mapsto 2t$ of order $3$ on $\{1,2,4\}$ and $t\mapsto 1/t$ swapping
+    $0\leftrightarrow\infty$ and $2\leftrightarrow 4$), has
+    $N_{S_5}(H)=S_3\times S_2$ (order $12$), so $N_{S_5}(H)/H\cong C_2$
+    (order $2=2\cdot|\Aut(\F_7)|$).
+  \item For $q=8,n=5$: $H\cong V_4$ (order $4$), embedded in $S_5$ fixing one
+    point and acting regularly on the other four, has $N_{S_5}(H)\cong S_4$
+    (order $24$), so $N_{S_5}(H)/H\cong S_3$ (order $6=2\cdot|\Aut(\F_8)|$).
+  \item For $q=8,n=6$: every $6$-subset of $\PP^1(\F_8)$ omits a $3$-subset,
+    mapped by sharply $3$-transitive $\PGL(2,8)$ to $\{0,1,\infty\}$, whose
+    stabilizer $S_3\le\PGL(2,8)$ acts regularly on the remaining $6$ points
+    $\F_8\setminus\{0,1\}$. In $S_6$, the normalizer of a regular $S_3$ is
+    $S_3\times S_3$ (left and right regular actions, order $36$), so
+    $N_{S_6}(H)/H\cong S_3$ (order $6=2\cdot|\Aut(\F_8)|$).
+  \item For $q=8,n=7$: every $7$-subset of $\PP^1(\F_8)$ omits a $2$-subset,
+    mapped to $\{0,\infty\}$ with stabilizer $H\cong D_7$ (order $14$,
+    generated by $t\mapsto\zeta t$ and $t\mapsto 1/t$ on $\F_8^\times$). In
+    $S_7$, $N_{S_7}(D_7)=\AGL(1,7)$ (order $42$), so
+    $N_{S_7}(D_7)/D_7\cong C_3=\Aut(\F_8)$.
+\end{enumerate}
+In cases (i)--(iii), finite computation (Appendix~\ref{sec:verification})
+certifies that the entire centralizer $N_{S_n}(H)/H$ preserves adjacency in
+$G_n(\F_q)$ and that the resulting direct product $S_n\times(N_{S_n}(H)/H)$ is
+the full automorphism group (yielding $S_5\times C_2$, $S_5\times S_3$, and
+$S_6\times S_3$ respectively). In case (iv), Theorem~\ref{thm:main} proves
+$\Aut(G_7(\F_8))\cong S_7\times C_3$ unconditionally.
+\end{proposition}
+
+At $G_6(\F_8)$, Lemma~\ref{lem:no-triangles} still holds (fibre size $4\ge 3$),
+so every automorphism preserves the exact same $180$ fibres. Computation
+certifies that the extra involution swaps two $6$-class partitions
+$R_0=\{\cP_1,\dots,\cP_6\}$ and $R_1=\{\cQ_1,\dots,\cQ_6\}$ of those $180$
+fibres whose intersection matrix $(|\cP_i\cap\cQ_j|)$ is $6(J_6-I_6)$: each
+class of $R_0$ is disjoint from one class of $R_1$ and shares $6$ fibres with
+each of the other five. This shows that the $n=6$ cutoff $|F|\ge 10$ in
+Theorem~\ref{thm:main} reflects a genuine small-order exception at $q=8$.
+
+\begin{proposition}[Piecewise Frobenius on $G_5(\F_9)$]\label{prop:piecewise-frob}
+In $G_5(\F_9)$, the five fibres $c_i=-1$ ($i=0,\dots,4$) are pairwise disjoint
+and cover $30$ vertices $A\subset M_{0,5}(\F_9)$. Let
+$B:=M_{0,5}(\F_9)\setminus A$ ($|B|=12$). The involution
+$\iota:M_{0,5}(\F_9)\to M_{0,5}(\F_9)$ defined by
+\[
+  \iota(x,y) = \begin{cases}
+    (x,y) & \text{if } (x,y)\in A,\\
+    (x^3,y^3) & \text{if } (x,y)\in B
+  \end{cases}
+\]
+commutes with $S_5\times\Aut(\F_9)$ and preserves edges within $A$ and within
+$B$. Finite verification (Appendix~\ref{sec:verification}) certifies that
+$\iota$ also preserves edges between $A$ and $B$, swaps the two $5$-class
+resolutions of $G_5(\F_9)$ (which share the five fibres $c_i=-1$), and together
+with $S_5\times\Aut(\F_9)$ generates the full group
+$\Aut(G_5(\F_9))\cong S_5\times C_2\times C_2$.
+\end{proposition}
+\begin{proof}
+In characteristic $3$, the cross-ratio value $-1=2$ is fixed by the entire
+anharmonic group $S_3$ ($1-(-1)=-1$ and $(-1)^{-1}=-1$). Hence $S_5$ permutes
+the five fibres $\{c_i=-1\}$ transitively; because $x=y=-1$ is illegal,
+$c_0=-1$ and $c_1=-1$ are disjoint, and by $S_5$ $2$-transitivity all five
+fibres are pairwise disjoint. Each has size $9-3=6$, so $|A|=30$ and
+$|B|=42-30=12$. Clearly $\iota$ is an involution preserving edges within $A$
+(identity) and within $B$ (Frobenius is an automorphism preserving $B$), and
+commuting with $S_5$ and Frobenius. For each $u=(x,y)\in B$, edge-by-edge
+verification confirms that $u$ and $(x^3,y^3)$ have identical neighbourhoods in
+$A$; \texttt{nauty} certifies $|\Aut(G_5(\F_9))|=480$.
+\end{proof}
+
+\section{Adjacency-list recognition for \texorpdfstring{$n\ge 6$}{n>=6}}
+\label{sec:algorithm}
+
+For $G_{5,4}(\F_q)$, trace recovery is the $O(|V|^2)$ bottleneck in
+\cite{ContinuationPaper}. For $G_n(\F_q)$ with $n\ge 6$,
+Lemma~\ref{lem:no-triangles} eliminates clique search altogether and yields a
+fully deterministic $O(|E|\,n^2)$ adjacency-list recognizer.
+
+\begin{theorem}[Certified adjacency-list recognition]\label{thm:recognition}
+Let $n\ge 7$ with $q\ge n+1$, or $n=6$ with $q\ge 10$, and let $\F_q$ be
+supplied with precomputed addition, multiplication, and inversion tables
+(cost $O(q^2)$) and a generator $\zeta$ of $\F_q^\times$. Given an unlabelled
+simple graph $G=(V,E)$ as adjacency lists in the word-RAM model, there is a
+deterministic algorithm running in $O(|V|+|E|\,n^2)$ time on arbitrary inputs
+that decides whether $G\cong G_n(\F_q)$ and, on acceptance, outputs an explicit
+coordinate bijection $\phi:V\to M_{0,n}(\F_q)$ verified in $O(|V|+|E|\,n)$ time.
+\end{theorem}
+\begin{proof}
+Let $N=|V|$, $M=|E|$, $f=q-n+2$, and $d=n(f-1)$. Throughout, membership and
+intersection queries on vertex or fibre sets use $O(1)$-time timestamped arrays
+of size $N$ (initialized once in $O(N)$ time), avoiding hashing. We first note
+that on any graph passing Step~1, $q^4\le 2M$ uniformly in $(n,q)$: at $n=6$,
+$q\ge 10$, $M=3(q-2)(q-3)(q-4)(q-5)\ge 3\cdot 8\cdot 7\cdot 6\cdot 5=5040$ and
+$M/q^4\ge 3(0.8)(0.7)(0.6)(0.5)=0.504>\frac{1}{2}$; for $n\ge 7$ and
+$q\ge n+1$, for fixed $q\ge 8$ and $7\le n\le q-1$ we have
+$N(n+1)/N(n)=q-(n-1)\ge 2$ while $(q-n)/(q-n+1)\ge\frac{1}{2}$, so
+$M(n,q)=\frac{n}{2}(q-n+1)N(n,q)$ is nondecreasing in $n$; hence
+$M\ge M(7,q)=\frac{7}{2}(q-2)(q-3)(q-4)(q-5)(q-6)\ge\frac{1}{2}q^4$ for all
+$q\ge 8$.
+
+\begin{enumerate}[label=\arabic*.,nosep]
+  \item \emph{Parameter check ($O(N+M)$).} Verify
+    $N=\prod_{j=2}^{n-2}(q-j)$, that $G$ is simple, and that $\deg(u)=d$ for
+    all $u\in V$; otherwise reject. (Henceforth $M=\frac{1}{2}Nd$ and
+    $q^4\le 2M$.)
+
+  \item \emph{Fibre extraction ($O(M\,n)$).} Maintain a boolean flag per
+    oriented edge marking whether it has been assigned to a fibre. Scan each
+    uncovered edge $uv\in E$: mark $N(u)$ in a timestamp array ($O(d)$ time),
+    collect $L=\{u,v\}\cup(N(u)\cap N(v))$ by scanning $N(v)$ ($O(d)$ time),
+    and reject if $|L|\ne f$. Verify that $L$ is a clique and that \emph{none}
+    of its $\binom{f}{2}$ edges is already marked covered by placing $L$ in a
+    timestamp array and scanning $N(w)$ for each $w\in L$ (rejecting immediately
+    if any edge of $L$ is missing or already covered, and otherwise marking all
+    oriented edges of $L$ covered); this costs $O(f\cdot d)=O(nf^2)$ per fibre.
+    Because accepted fibres are strictly edge-disjoint and each covers
+    $\binom{f}{2}$ edges, at most $M/\binom{f}{2}=O(nN/f)$ extractions occur on
+    arbitrary inputs before acceptance or rejection, bounding Step~2 by
+    $O((nN/f)\cdot nf^2)=O(n^2 N f)=O(M\,n)$. After all edges are scanned,
+    verify that every vertex lies in exactly $n$ fibres ($|\cF|=nN/f$);
+    otherwise reject.
+
+  \item \emph{Axis grouping and partition check ($O(M\,n^2)$).} For each fibre
+    $L\in\cF$, mark the at most $nf$ fibres meeting $L$ in a timestamp array,
+    then walk $v\in L\to M\ni v\to w\in M\setminus\{v\}\to L'\ni w$ (for $L'$
+    disjoint from $L$), incrementing a sparse counter for $L'$. Each fibre
+    performs $O(n^2 f^2)$ steps, totalling $O((nN/f)\cdot n^2 f^2)=O(M\,n^2)$.
+    Form $(\cF,\sim)$ with edges $L\sim L'$ for counter $>\tau$ ($\tau=1$ for
+    $n\ge 7$, $\tau=4$ for $n=6$), compute its connected components by BFS, and
+    verify that there are exactly $n$ components $\cP_0,\dots,\cP_{n-1}$, each
+    of size $N/f$, and that every vertex $u\in V$ belongs to a \emph{unique}
+    fibre in every $\cP_c$ ($O(N\,n)$ scan); otherwise reject.
+
+  \item \emph{Recursive quotient via BFS ($O(M)$).} For $m=n,n-1,\dots,6$, form
+    the quotient on vertex set $\cP_{m-1}$ (size $N_{m-1}=N_m/(q-m+2)$). For
+    each $c\in\{0,\dots,m-2\}$, build the bipartite incidence graph between
+    $\cP_{m-1}$ and $\cP_c$ (each vertex $v$ of level $m$ contributes one edge
+    between its unique $\cP_{m-1}$-fibre and unique $\cP_c$-fibre, total
+    $N_m$ edges) and extract its connected components by plain BFS in
+    $O(N_m)$ time. By Proposition~\ref{prop:stabilizer}, on a positive instance
+    each component has $q-m+3$ vertices of $\cP_{m-1}$, forming an induced
+    partition $\cP_c^{(m-1)}$; reject if any component has the wrong size or if
+    the resulting classes fail to partition $\cP_{m-1}$. The work at level $m$
+    is $O(m\,N_m)$, geometrically dominated by $m=n$, so total quotient cost is
+    $O(n\,N)=O(M)$.
+
+  \item \emph{Primitive-root chain solve at $n=5$ ($O(q^4)=O(M)$).} We now have
+    $N_5=(q-2)(q-3)$ quotient vertices and five partitions
+    $\cP_0^{(5)},\dots,\cP_4^{(5)}$, each of size $q-2$ with blocks of size
+    $q-3$. Assign $\cP_4^{(5)}\leftrightarrow c_0=x$,
+    $\cP_3^{(5)}\leftrightarrow c_1=y$, $\cP_1^{(5)}\leftrightarrow c_2=x/y$,
+    $\cP_0^{(5)}\leftrightarrow c_3=(x-1)/(y-1)$,
+    $\cP_2^{(5)}\leftrightarrow c_4$. Pair each $i\in\cP_4^{(5)}$ with the
+    unique disjoint fibre in $\cP_3^{(5)}$ (reject if not a bijection), giving
+    an index alphabet $D=\{0,\dots,q-3\}$ and a bijection
+    $D^2\setminus\Delta\to V_5$ in $O(q^2)$ time.
+
+    Using the supplied generator $\zeta$ of $\F_q^\times$, iterate over all
+    $(q-2)^2$ pairs $(i_0,R)\in D\times\cP_1^{(5)}$. Set $\ell(i_0):=\zeta$;
+    for $t=1,\dots,q-3$, find the unique $i_t\in D$ such that
+    $(i_t,i_{t-1})\in R$ (since $x/y=\zeta$ and $y=\zeta^t$ forces
+    $x=\zeta^{t+1}$), reject this trial if no such $i_t$ exists or if $i_t$ was
+    already labelled, and set $\ell(i_t):=\zeta^{t+1}$. Because $\zeta$
+    generates $\F_q^\times$, $\{\zeta,\dots,\zeta^{q-2}\}=D_{\F_q}$, so every
+    trial either fails or produces a complete bijection $\ell:D\to D_{\F_q}$ in
+    $O(q)$ time. Verify in $O(q^2)$ time whether $(\ell(i),\ell(j))$ makes
+    every fibre of $\cP_1^{(5)},\cP_0^{(5)},\cP_2^{(5)}$ constant on
+    $c_2,c_3,c_4$ respectively; accept the first passing trial (otherwise
+    reject). \emph{Completeness:} on any genuine $G_n(\F_q)$,
+    Proposition~\ref{prop:stabilizer} gives a valid labelling $\ell^*$, and the
+    trial $((\ell^*)^{-1}(\zeta),\{x/y=\zeta\})$ recovers $\ell^*$ verbatim.
+    Total cost: $(q-2)^2\cdot O(q^2)=O(q^4)=O(M)$.
+
+  \item \emph{Missing-value lift ($O(N\,n^2)$).} For $m=6,\dots,n$, given
+    $(x_1,\dots,x_{m-4})$ on $\cP_{m-1}$, radix-sort $\cP_{m-1}$ by its
+    $(m-5)$-tuple prefix $(x_1,\dots,x_{m-5})$ (with alphabet $\{0,\dots,q-1\}$)
+    in $O(m\,N_{m-1})$ time. Each fibre $B\in\cP_{m-2}$ meets $q-m+2$ fibres of
+    $\cP_{m-1}$ sharing a common prefix; the unique $x_{m-4}$-value in that
+    bucket not hit by $B$ gives $x_{m-3}$ for every vertex in $B$ (reject if
+    prefixes disagree or missing count $\ne 1$). Accounting for $O(m)$ per
+    tuple copy, total cost is $O(N\,n^2)=O(M\,n^2)$.
+
+  \item \emph{Independent check ($O(N\,n^2 + M\,n)$).} Verify legality and
+    injectivity of $\phi:V\to M_{0,n}(\F_q)$ by radix-sorting the $N$ tuples of
+    length $n-3$ in $O(N\,n)$ time. For each of the $n$ forgetful maps $\pi_i$,
+    compute $\pi_i(\phi(v))$ in $O(n)$ per vertex and radix-sort the $N$
+    $(n-4)$-tuples in $O(N\,n)$ time ($O(N\,n^2)$ across all $n$ maps) to
+    reconstruct the standard fibres, then verify edge-by-edge that the induced
+    adjacency lists equal $G$ in $O(M\,n)$ time.
+\end{enumerate}
+Every step either halts and rejects or runs within $O(N+M\,n^2)$ on arbitrary
+inputs; completeness follows from Lemmas~\ref{lem:no-triangles},
+\ref{lem:transversals}, Proposition~\ref{prop:stabilizer}, and Step~5; soundness
+is guaranteed by Step~7.
+\end{proof}
+
+\begin{remark}[Sabidussi--Djokovi\'c--Winkler comparison and benchmarks]
+Classical linear-time Cartesian-product recognition~\cite{ImrichPeterin2007}
+groups edges into parallel factors using the product relation generated by
+opposite edges of induced $C_4$'s (a special case of the Djokovi\'c--Winkler
+$\Theta$-relation). Although $G_n(F)$ is not a Cartesian product (it is
+punctured and twisted by $\PGL(2,F)$), the common-transversal relation on
+maximal cliques in Lemma~\ref{lem:transversals} plays the analogous role, while
+$G_6(\F_8)$ shows that local clique-factor uniqueness does not imply global
+axis uniqueness below the threshold. In our pure-Python prototype
+(x86\_64 Linux, Python 3.13, timing recognition plus independent verification
+excluding input-graph construction; Appendix~\ref{sec:verification}), scrambled
+instances up to $G_7(\F_{11})$ ($3{,}024$ vertices, $52{,}920$ edges) and
+$G_8(\F_9)$ ($2{,}520$ vertices, $20{,}160$ edges) are recognized and
+independently verified in $0.74\,\mathrm{s}$ and $0.44\,\mathrm{s}$
+respectively.
+\end{remark}
+
+\section{Remarks, generalizations, and open problems}
+\label{sec:remarks}
+
+\paragraph{Real projective consistency.}
+For $F=\R$, $M_{0,n}(\R)$ parametrizes $n$ points on $\PP^1(\R)$ up to
+$1$-dimensional projective camera motion, and an edge of $G_n(\R)$ means two
+$n$-point views are projectively consistent after dropping one outlier. Because
+$\Aut(\R)=\{1\}$, Theorem~\ref{thm:main} implies that for every $n\ge 5$, the
+entire unweighted consistency graph $G_n(\R)$ determines the exact real
+projective coordinates of all configurations up to $S_n$ point relabelling,
+with no continuous or field-automorphism ambiguity.
+
+\paragraph{Nonlinear projective-configuration codes.}
+Under the hypotheses of Theorem~\ref{thm:main} (in particular $|F|\ge n$, so
+$G_n(F)$ has edges), mapping $p\in M_{0,n}(F)$ to
+$(\pi_1(p),\dots,\pi_n(p))\in M_{0,n-1}(F)^n$ embeds $M_{0,n}(F)$ as a
+nonlinear code $\mathcal{C}_n(F)$ of length $n$ over the alphabet
+$M_{0,n-1}(F)$. By Lemma~\ref{lem:unique-agree} and the existence of edges, its
+minimum Hamming distance is exactly $n-1$, and its distance-$(n-1)$ graph is
+$G_n(F)$. Theorem~\ref{thm:main} therefore determines the exact
+Hamming-isometry group of $\mathcal{C}_n(F)$ (namely $S_n\times\Aut(F)$) and
+shows that every automorphism of the distance-$(n-1)$ graph extends uniquely to
+a monomial equivalence of the ambient Hamming space $M_{0,n-1}(F)^n$ (permuting
+the $n$ coordinates by $S_n$ and applying a single field automorphism
+coordinatewise on each alphabet copy).
+
+\paragraph{Higher-dimensional Gelfand--MacPherson configurations.}
+Replacing $\PP^1(F)$ by $\PP^d(F)$ ($d\ge 1$) yields the configuration space
+$X(d+1,n)(F)$ of $n$ points in general linear position in $\PP^d(F)$ modulo
+$\PGL(d+1,F)$, with $n$ forgetful maps $X(d+1,n)(F)\to X(d+1,n-1)(F)$. The
+same counting argument as Lemmas~\ref{lem:no-triangles}
+and~\ref{lem:transversals} shows that non-fibre triangles vanish whenever
+$n-3\ge d+2$ (i.e.\ $n\ge d+5$), and disjoint fibres from different classes
+share at most one common transversal whenever $n-4\ge d+2$ (i.e.\ $n\ge d+6$).
+For $d=1$, these recover $n\ge 6$ and $n\ge 7$ verbatim.
+
+\begin{problem}[The $q=n$ Schreier-graph boundary]
+When $q=n$ is a prime power with $n\ge 7$, fibres of $G_n(\F_n)$ have size $2$,
+and $G_n(\F_n)$ is a triangle-free $n$-regular Schreier graph on
+$\PGL(2,n)\backslash S_{n+1}$ of order $(n-2)!$. Computation verifies that
+$G_7(\F_7)$ is rigid ($\Aut=S_7$). Is $\Aut(G_n(\F_n))\cong S_n\times\Aut(\F_n)$
+for every prime power $n\ge 7$?
+\end{problem}
+
+\begin{problem}[Computation-free $G_5(\F_{11})$ and $G_5(\F_{13})$]
+Theorem~\ref{thm:ten-clique} proves $|C|\le 10$ unconditionally for $G_5(F)$,
+leaving $q=11$ and $q=13$ dependent on finite certification among rigid finite
+orders of $G_5$. Give a computation-free proof that
+$\Aut(G_5(\F_{11}))\cong S_5$ (for instance, by ruling out $3$-point-per-fibre
+cliques of size $\ge 8$ over fields without $\omega$, which would combine with
+Theorem~\ref{thm:ten-clique}(iii)) and that $\Aut(G_5(\F_{13}))\cong S_5$
+(where fibre size $q-3=10$ equals the $10$-clique size).
+\end{problem}
+
+\begin{problem}[Division rings and higher dimensions]
+Does Theorem~\ref{thm:main} extend to non-commutative division rings $D$ (with
+$\Aut(D)$ replaced by automorphisms and anti-automorphisms via Hua's theorem),
+and to the forgetful-map graphs on $X(d+1,n)(F)$ for $d\ge 2$ and $n\ge d+5$?
+\end{problem}
+
+\appendix
+\section{Verification and reproducibility}
+\label{sec:verification}
+
+The stable-range proofs of Theorems~\ref{thm:main} ($|F|\ge 14$ for $n=5$,
+$|F|\ge 10$ for $n=6$, $|F|\ge n+1$ for $n\ge 7$), \ref{thm:k-of-n},
+\ref{thm:recognition}, and the upper bounds plus $\Q(\omega)$ sharpness of
+Theorem~\ref{thm:ten-clique} are written mathematics independent of
+computation. The finite extensions ($G_5(\F_{11}),G_5(\F_{13}),G_6(\F_7),G_6(\F_9),
+G_{6,5}(\F_7),G_{6,5}(\F_8),G_7(\F_7)$), finite attainment clauses in
+Theorem~\ref{thm:ten-clique}(i)--(iv), symbolic cross-checks of
+\eqref{eq:chasles}--\eqref{eq:char2-dx} and Table~\ref{tab:char3}, the
+$G_5(\F_9)$ piecewise-Frobenius check, the $\F_8$ normalizer quotients, and the
+$n\ge 6$ recognizer benchmarks are backed by four deterministic
+Python/SymPy/\texttt{nauty} certificate bundles in the accompanying
+\texttt{verification/} directory (checksummed in \texttt{verification/SHA256SUMS}).
+All prime-power fields
+use the lexicographically smallest monic irreducible polynomial over $\F_p$:
+$x^3+x+1$ ($\F_8$), $x^2+1$ ($\F_9$), $x^4+x+1$ ($\F_{16}$), $x^2+x+2$
+($\F_{25}$), and $x^3+2x+1$ ($\F_{27}$).
+
+\begin{itemize}[nosep]
+  \item \textbf{Bol $5$-web order census} (\texttt{verification/bol\_web\_census.py},
+    \texttt{verification/bol\_web\_census.json}): $G_4$ and $G_5$ automorphism orders and
+    exact max non-fibre cliques for $q\in\{5,7,8,9,11,13,16,17,19,25\}$.\\
+    \scriptsize\texttt{JSON SHA-256: 4b5a4a048f8f7b349256484d6e5f38689074d246921e1369d2d01188e2ebb446}\\
+    \texttt{Replay: python3 verification/bol\_web\_census.py --check verification/bol\_web\_census.json}\normalsize
+
+  \item \textbf{Symbolic $10$-clique \& $G_5$ boundary resolutions}
+    (\texttt{verification/g5\_ten\_clique\_and\_boundary.py},
+    \texttt{verification/g5\_ten\_clique\_and\_boundary.json}):
+    symbolic Chasles/$V_4$/char-$3$ identities, Table~\ref{tab:ten-clique},
+    $G_5$ resolutions at $q\in\{5,7,8,9\}$, and $q=27$ char-$3$ attainment.\\
+    \scriptsize\texttt{JSON SHA-256: 9fafb7b6407ce61200ede441b5fc36fbd10543d83976988a645d739b77e38ff5}\\
+    \texttt{Replay: python3 verification/g5\_ten\_clique\_and\_boundary.py --check verification/g5\_ten\_clique\_and\_boundary.json}\normalsize
+
+  \item \textbf{Higher-$n$ boundary \& $k$-of-$n$ census}
+    (\texttt{verification/m0n\_boundary\_and\_hierarchy.py},
+    \texttt{verification/m0n\_boundary\_and\_hierarchy.json}):
+    harmonic and char-$3$ sharpness, $G_5(\F_9)$ piecewise Frobenius, $n=6$
+    boundary ($q=7,8,9$), $G_7(\F_7)$, $G_7(\F_8)$ common transversals, and
+    $G_{6,5},G_{6,4}$ hierarchy.\\
+    \scriptsize\texttt{JSON SHA-256: 651a426d48ba76853de8ccdd71308f8e4c2ebbea6928b4e5249fa544772d9e5f}\\
+    \texttt{Replay: python3 verification/m0n\_boundary\_and\_hierarchy.py --check verification/m0n\_boundary\_and\_hierarchy.json}\normalsize
+
+  \item \textbf{Adjacency-list recognizer \& $\F_8$ normalizers}
+    (\texttt{verification/m0n\_recognizer\_and\_f8.py},
+    \texttt{verification/m0n\_recognizer\_and\_f8.json}):
+    $n\ge 6$ recognizer benchmarks (x86\_64 Linux, Python 3.13, excluding graph
+    construction), negative controls, and $\F_8$ normalizer quotients.\\
+    \scriptsize\texttt{JSON SHA-256: 6b49711682d3e36190e88299943b4fbaf39dbaaad20012763ac9efb841135567}\\
+    \texttt{Replay: python3 verification/m0n\_recognizer\_and\_f8.py --check verification/m0n\_recognizer\_and\_f8.json}\normalsize
+\end{itemize}
+\emph{Trust boundary.} Upper bounds on finite automorphism groups rely on
+\texttt{nauty} 2.9.3 (\texttt{dreadnaut}); lower bounds and generator closures
+are verified edge-by-edge in Python. Literature checks queried OpenAlex,
+Crossref, zbMATH Open, arXiv, and the local cache; MathSciNet requires
+institutional access and was not covered.
+
+\section*{AI assistance disclosure}
+An AI assistant was used for algebraic experimentation, symbolic verification
+scripts, \texttt{nauty} certificate generation, and manuscript drafting. All
+proofs, theorem statements, and reproducible checks were reviewed by the author.
+
+\begin{thebibliography}{9}
+
+\bibitem{BrunoMella}
+A.~Bruno and M.~Mella,
+\emph{The automorphism group of $\overline{M}_{0,n}$},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{15} (2013), no.~3, 949--968
+(arXiv:1006.0987).
+
+\bibitem{FantechiMassarenti}
+B.~Fantechi and A.~Massarenti,
+\emph{On the rigidity of moduli of curves in arbitrary characteristic},
+Int.\ Math.\ Res.\ Not.\ IMRN (2017), no.~8, 2431--2463
+(arXiv:1407.2284).
+
+\bibitem{ImrichPeterin2007}
+W.~Imrich and I.~Peterin,
+\emph{Recognizing Cartesian products in linear time},
+Discrete Math.\ \textbf{307} (2007), no.~3--5, 472--483.
+
+\bibitem{KNP2013}
+G.~Korchm\'aros, G.~P.~Nagy, and N.~Pace,
+\emph{$k$-nets embedded in a projective plane over a field},
+Combinatorica \textbf{35} (2015), no.~1, 63--74
+(arXiv:1306.5779).
+
+\bibitem{Pirio2023}
+L.~Pirio,
+\emph{On the $(n+3)$-webs by rational curves induced by the forgetful maps on
+the moduli spaces $\mathcal{M}_{0,n+3}$},
+Dissertationes Math.\ \textbf{582} (2023), 1--115
+(arXiv:2204.04772).
+
+\bibitem{ContinuationPaper}
+T.~Rudd,
+\emph{Reconstructing Projective Frames from Their Continuation Graphs},
+preprint, November 2026 (Zenodo concept DOI \texttt{10.5281/zenodo.22651105}).
+
+\end{thebibliography}
+
+\end{document}

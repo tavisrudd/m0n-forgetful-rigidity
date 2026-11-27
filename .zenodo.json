@@ -1,0 +1,34 @@
+{
+  "title": "Combinatorial Rigidity of Forgetful-Map Graphs on M_{0,n}(F)",
+  "description": "For n >= 5 and a field F, let G_n(F) be the undirected graph on M_{0,n}(F) joining two configurations when they agree under at least one of the n forgetful maps M_{0,n}(F) -> M_{0,n-1}(F). We prove a point-set combinatorial counterpart to the Bruno-Mella and Fantechi-Massarenti automorphism theorems: for n >= 7 with |F| >= n+1, for n = 6 with |F| >= 10, and for n = 5 with |F| >= 14 (extended computationally to F_7, F_9 at n = 6 and F_11, F_13 at n = 5), every graph isomorphism G_n(F) -> G_n(F') forces F ~= F' and is uniquely induced by S_n x Iso(F, F'). We establish the sharp universal 10-clique bound for the Bol 5-web graph G_5(F), the partial forgetful-map rigidity threshold at k = n-1, the small-order boundary for n = 5, 6, and a deterministic O(|V| + |E| n^2) adjacency-list recognizer for G_n(F_q) (n >= 6). Deterministic Python/SymPy/nauty verification scripts and certificates accompany the manuscript.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "language": "eng",
+  "keywords": [
+    "moduli space of genus-zero curves",
+    "forgetful maps",
+    "Bol 5-web",
+    "graph automorphism",
+    "semilinear rigidity",
+    "finite fields",
+    "graph recognition",
+    "partial linear spaces"
+  ],
+  "notes": "Correspondence: tavisrudd@damnsimple.com. Main source: m0n_forgetful_rigidity.tex; manuscript PDF: m0n_forgetful_rigidity.pdf. Reproduce the verification certificates and manuscript build with `nix develop --command make check`.",
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.22651105",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

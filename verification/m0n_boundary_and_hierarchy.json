@@ -1,0 +1,186 @@
+{
+ "g5_f9_piecewise_frob": {
+  "fixed_A_size": 30,
+  "is_aut": true,
+  "is_central_involution": true,
+  "moved_B_size": 12,
+  "q": 9
+ },
+ "k_of_n_hierarchy": [
+  {
+   "aut": 120,
+   "edges": 300,
+   "index": 1,
+   "k": 5,
+   "n": 6,
+   "predicted": 120,
+   "q": 7,
+   "vertices": 60
+  },
+  {
+   "aut": 360,
+   "edges": 900,
+   "index": 1,
+   "k": 5,
+   "n": 6,
+   "predicted": 360,
+   "q": 8,
+   "vertices": 120
+  },
+  {
+   "aut": 240,
+   "edges": 2100,
+   "index": 1,
+   "k": 5,
+   "n": 6,
+   "predicted": 240,
+   "q": 9,
+   "vertices": 210
+  },
+  {
+   "aut": 48,
+   "edges": 240,
+   "index": 2,
+   "k": 4,
+   "n": 6,
+   "predicted": 24,
+   "q": 7,
+   "vertices": 60
+  }
+ ],
+ "n6_boundary": [
+  {
+   "aut": 720,
+   "edges": 360,
+   "index": 1,
+   "k": 6,
+   "n": 6,
+   "predicted": 720,
+   "q": 7,
+   "vertices": 60
+  },
+  {
+   "aut": 4320,
+   "edges": 1080,
+   "index": 2,
+   "k": 6,
+   "n": 6,
+   "orbit_R0_size": 2,
+   "partition_intersection_profile": [
+    [
+     0,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     0,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     0,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     0,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     0,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     0,
+     6,
+     6,
+     6,
+     6,
+     6
+    ]
+   ],
+   "predicted": 2160,
+   "preserves_fibres": true,
+   "q": 8,
+   "vertices": 120
+  },
+  {
+   "aut": 1440,
+   "edges": 2520,
+   "index": 1,
+   "k": 6,
+   "n": 6,
+   "predicted": 1440,
+   "q": 9,
+   "vertices": 210
+  }
+ ],
+ "n7_checks": {
+  "g7_f7": {
+   "aut": 5040,
+   "edges": 420,
+   "index": 1,
+   "k": 7,
+   "n": 7,
+   "predicted": 5040,
+   "q": 7,
+   "vertices": 120
+  },
+  "g7_f8_transversals": {
+   "diff_class_disjoint_ct": [
+    0,
+    1
+   ],
+   "fibre_sizes": [
+    3
+   ],
+   "n": 7,
+   "num_fibres": 840,
+   "q": 8,
+   "same_class_disjoint_ct": [
+    0,
+    2
+   ],
+   "vertices": 360
+  }
+ },
+ "schema": "m0n-boundary-and-hierarchy/1",
+ "symbolic_sharpness": {
+  "char3_Ti_Dj_all_illegal": true,
+  "char3_intersections": {
+   "T1_D1": "x0 - 1",
+   "T1_D2": "x0",
+   "T1_D3": "1",
+   "T2_D1": "-y0**2 - y0",
+   "T2_D2": "y0**2",
+   "T2_D3": "-y0",
+   "T3_D1": "-y0**2 - y0 - 1",
+   "T3_D2": "y0**2 - 1",
+   "T3_D3": "y0 - 1",
+   "T4_D1": "-y0**3 - y0**2 - y0",
+   "T4_D2": "y0**3 - y0**2",
+   "T4_D3": "y0**2 - y0"
+  },
+  "harmonic_dx_factors": {
+   "(0213)": "-y0*(y0 - 1)**2*(y0**2 + 1)*(y0**2 + 2*y0 - 1)",
+   "(0312)": "-y0*(y0 - 1)**2*(y0**2 + 1)*(y0**2 - 2*y0 - 1)"
+  }
+ }
+}

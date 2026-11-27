@@ -1,0 +1,175 @@
+{
+  "content_sha256": "ed959b4535d6acc26fc5a50381bbaa714e15ae0f383e4c80c865c6cb9c6893db",
+  "excluded_path_count": 0,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 108,
+      "mode": "100644",
+      "path": ".gitignore",
+      "role": "export-support",
+      "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
+      "source_blob": null
+    },
+    {
+      "bytes": 1959,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "3218a46437d393ad2fab7ac91cdeeeb9619346504d727ffddaaa4f7c50bf129a",
+      "source_blob": "2ab36a57ec31add995705f470fa952acae9652f8"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 1022,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "01ce7f7f20a5c3725350bd73c61098a25c698f8dda73e6cbd109679ce7b0fee7",
+      "source_blob": "11ea1dfd8d887c794d932765be8c1a90a0f6fd43"
+    },
+    {
+      "bytes": 508,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "d07e0f23c207214039b6532a6d146cdde2002998302414338923fcf4de8af8fc",
+      "source_blob": null
+    },
+    {
+      "bytes": 5265,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "b3b17e751da90918717297c043e1cd21b3439d5484d59aa33b470fe2727d884b",
+      "source_blob": "f3da53d78ff4ef701f4c4b61302ec7f575e48ac3"
+    },
+    {
+      "bytes": 836,
+      "mode": "100644",
+      "path": "flake.nix",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "38061a1a4cb1af464f7def82e2b29472caa2abcca6d33d62dd103bd507380a10",
+      "source_blob": "f49ceeeee6d5e6a22382b62580fd8cc0aa72b2ee"
+    },
+    {
+      "bytes": 555089,
+      "mode": "100644",
+      "path": "m0n_forgetful_rigidity.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "60413813f2116602923b54158d651e4babaabf832fe1dee171fa8a1b8b2a667a",
+      "source_blob": "f5c0a17fa0573c6ebd469a514cb5626e93798ee1"
+    },
+    {
+      "bytes": 68622,
+      "mode": "100644",
+      "path": "m0n_forgetful_rigidity.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "8e37900b1738a0421790ec25de26f67abb71a1ca41c9caed6bb1589dcead2e34",
+      "source_blob": "0c7cd02ac6cc6e6d2d4671b8ea25c54bdabb983c"
+    },
+    {
+      "bytes": 742,
+      "mode": "100644",
+      "path": "verification/SHA256SUMS",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "eb02f1c677d72f55816a2eea18bbcb77f94ca3deb872a671b6d33a5861f576d5",
+      "source_blob": "ae6d3340a9c28e29ffed627253d94783f0ca7925"
+    },
+    {
+      "bytes": 4444,
+      "mode": "100644",
+      "path": "verification/bol_web_census.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "4b5a4a048f8f7b349256484d6e5f38689074d246921e1369d2d01188e2ebb446",
+      "source_blob": "b6d7c1dfec0ff4adca7ab98fd216876fe2b0e8b4"
+    },
+    {
+      "bytes": 13030,
+      "mode": "100644",
+      "path": "verification/bol_web_census.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "beae3612853f70ccd1e509844ea2fe0766a7095c70bcadf167501f3b6a1fc6df",
+      "source_blob": "56bfee28877f04ed1df60e6fad2f2e53a394fc17"
+    },
+    {
+      "bytes": 2602,
+      "mode": "100644",
+      "path": "verification/g5_ten_clique_and_boundary.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "9fafb7b6407ce61200ede441b5fc36fbd10543d83976988a645d739b77e38ff5",
+      "source_blob": "b5f15145c8a62024f4606cc046384f31ba22d17b"
+    },
+    {
+      "bytes": 10466,
+      "mode": "100644",
+      "path": "verification/g5_ten_clique_and_boundary.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "9f041b9080817aa7386753b066a4c22285515f6d6744b4d03ee0bccb24bb4cea",
+      "source_blob": "8ace018867094416537b9a91d1ada19bdecc9e5e"
+    },
+    {
+      "bytes": 2517,
+      "mode": "100644",
+      "path": "verification/m0n_boundary_and_hierarchy.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "651a426d48ba76853de8ccdd71308f8e4c2ebbea6928b4e5249fa544772d9e5f",
+      "source_blob": "472de180c756137f0cb7b281c5f6840e857712cb"
+    },
+    {
+      "bytes": 9952,
+      "mode": "100644",
+      "path": "verification/m0n_boundary_and_hierarchy.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "b54e7ec134639938117dc1c0dfbcee6bf57e3d676ce86790181e2193fb478bb0",
+      "source_blob": "00103bbe738f107702d724017bca881070c5f601"
+    },
+    {
+      "bytes": 1225,
+      "mode": "100644",
+      "path": "verification/m0n_recognizer_and_f8.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "6b49711682d3e36190e88299943b4fbaf39dbaaad20012763ac9efb841135567",
+      "source_blob": "3926e3cc9f190b40bab9fd82245bb21262b08d8c"
+    },
+    {
+      "bytes": 20120,
+      "mode": "100644",
+      "path": "verification/m0n_recognizer_and_f8.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "e3dfb5fd0766e24a17d251b37f509b85e2717205678233e1af3fc92adec260b1",
+      "source_blob": "11c4d698c7ef64c02fabfd667246d9c97bf8656d"
+    }
+  ],
+  "github": "tavisrudd/m0n-forgetful-rigidity",
+  "main_sources": [
+    "m0n_forgetful_rigidity.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "m0n-forgetful-rigidity",
+  "schema_version": 1
+}

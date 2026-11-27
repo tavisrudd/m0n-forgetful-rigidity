@@ -1,0 +1,193 @@
+{
+ "boundary": [
+  {
+   "ambient_S5": 120,
+   "aut_G5": 720,
+   "index": 6,
+   "num_central_swappers": 0,
+   "num_s5_central_swappers": 0,
+   "orbit_R0_size": 6,
+   "q": 5,
+   "vertices": 6
+  },
+  {
+   "ambient_S5": 120,
+   "aut_G5": 240,
+   "central_swapper_fixed_pts": 0,
+   "central_swapper_order": 2,
+   "index": 2,
+   "num_central_swappers": 1,
+   "num_s5_central_swappers": 1,
+   "orbit_R0_size": 2,
+   "q": 7,
+   "shared_fibres": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "shared_fibres_count": 10,
+   "vertices": 20
+  },
+  {
+   "ambient_S5": 360,
+   "aut_G5": 720,
+   "index": 2,
+   "num_central_swappers": 0,
+   "num_s5_central_swappers": 3,
+   "orbit_R0_size": 2,
+   "q": 8,
+   "s5_central_swapper_fixed_pts": 0,
+   "s5_central_swapper_order": 2,
+   "shared_fibres": [],
+   "shared_fibres_count": 0,
+   "vertices": 30
+  },
+  {
+   "ambient_S5": 240,
+   "aut_G5": 480,
+   "central_swapper_fixed_pts": 12,
+   "central_swapper_order": 2,
+   "index": 2,
+   "num_central_swappers": 2,
+   "num_s5_central_swappers": 2,
+   "orbit_R0_size": 2,
+   "q": 9,
+   "shared_fibres": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "shared_fibres_count": 5,
+   "vertices": 42
+  }
+ ],
+ "char3_q27": {
+  "a": 2,
+  "max_bucket_size": 4,
+  "max_outside_clique": 3,
+  "max_total_clique": 7,
+  "q": 27
+ },
+ "schema": "g5-ten-clique-and-boundary/1",
+ "symbolic": {
+  "char2_v4_excluded": true,
+  "char3_s4_classes": {
+   "-1": 2,
+   "-x0 + y0**2": 2,
+   "-x0 - y0": 1,
+   "-x0 - y0 - 1": 1,
+   "-x0 - y0**2 - y0": 1,
+   "-x0*y0 - x0 - y0": 1,
+   "-x0*y0 - x0 - y0**2": 3,
+   "1": 4,
+   "x0 + y0": 1,
+   "x0 + y0 + 1": 1,
+   "x0 + y0**2 + y0": 2,
+   "x0 - y0**2": 1,
+   "x0*y0 + x0 + y0": 1,
+   "y0 + 1": 2
+  },
+  "chasles_cross_ratio": "a",
+  "explicit_10_clique_Q_omega": [
+   [
+    "-w",
+    "w + 1"
+   ],
+   [
+    "-w",
+    "-w - 1"
+   ],
+   [
+    "-w",
+    "1/3 - w/3"
+   ],
+   [
+    "-w",
+    "1 - w"
+   ],
+   [
+    "w",
+    "w + 1"
+   ],
+   [
+    "w",
+    "-w - 1"
+   ],
+   [
+    "w/3 + 2/3",
+    "w + 1"
+   ],
+   [
+    "w/3 + 2/3",
+    "1/3 - w/3"
+   ],
+   [
+    "w + 2",
+    "1 - w"
+   ],
+   [
+    "w + 2",
+    "w + 1"
+   ]
+  ],
+  "v4_factors": {
+   "(01)(23)": "x0 - y0**2",
+   "(02)(13)": "x0 + y0**2 - 2*y0",
+   "(03)(12)": "2*x0*y0 - x0 - y0**2"
+  }
+ }
+}
