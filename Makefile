@@ -12,6 +12,7 @@ all: $(PDF)
 $(PDF): $(TEX)
 	pdflatex -interaction=nonstopmode -halt-on-error $(TEX)
 	pdflatex -interaction=nonstopmode -halt-on-error $(TEX)
+	pdflatex -interaction=nonstopmode -halt-on-error $(TEX)
 
 verify:
 	cd verification && sha256sum -c SHA256SUMS

@@ -1,5 +1,7 @@
 # Combinatorial Rigidity of Forgetful-Map Graphs on $M_{0,n}(F)$
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24607948-blue.svg)](https://doi.org/10.5281/zenodo.24607948)
+
 [**Open the manuscript (PDF) →**](m0n_forgetful_rigidity.pdf)
 
 For $n \ge 5$ and a field $F$, let $M_{0,n}(F)$ be the moduli space of $n$
@@ -97,8 +99,8 @@ nix-shell -p nauty 'python3.withPackages (p: [p.sympy])' --run 'make verify'
 
 ## Citation
 
-No archival DOI is claimed for this revision. The `.zenodo.json` file prepares
-metadata for a Zenodo deposit; it does not create or update a Zenodo record.
+Archival Zenodo DOI: [`10.5281/zenodo.24607948`](https://doi.org/10.5281/zenodo.24607948).
+The `.zenodo.json` file records deposition metadata for Zenodo.
 
 ## License
 
