@@ -51,9 +51,11 @@ ordered distinct points on $\PP^1(F)$ modulo $\PGL(2,F)$, and let $G_n(F)$ be
 the undirected graph on $M_{0,n}(F)$ joining two configurations when they agree
 under at least one of the $n$ forgetful maps $M_{0,n}(F)\to M_{0,n-1}(F)$. We
 prove a point-set combinatorial counterpart to the Bruno--Mella and
-Fantechi--Massarenti automorphism theorems: for every $n\ge 7$ with $|F|\ge n+1$,
+Fantechi--Massarenti automorphism theorems: for every $n\ge 7$ with $|F|\ge n$
+(zero finite exceptions among fields with edges),
 for $n=6$ with $|F|\ge 10$, and for $n=5$ with $|F|\ge 14$ (extended
-computationally to $\F_7,\F_9$ at $n=6$ and $\F_{11},\F_{13}$ at $n=5$), every
+computationally to $\F_7,\F_8$ at $q=n\in\{7,8\}$, $\F_7,\F_9$ at $n=6$, and
+$\F_{11},\F_{13}$ at $n=5$), every
 graph isomorphism $G_n(F)\to G_n(F')$ to a graph over an arbitrary field $F'$
 forces $F\cong F'$ and is uniquely induced by $S_n\times\Iso(F,F')$. In
 particular, $\Aut(G_n(F))\cong S_n\times\Aut(F)$, and $\Aut(G_n(\R))=S_n$.
@@ -113,7 +115,9 @@ graph isomorphisms exist.
 \begin{theorem}[Combinatorial rigidity of $G_n(F)$]\label{thm:main}
 Let $n\ge 5$, let $F$ and $F'$ be fields, and assume one of the following:
 \begin{enumerate}[label=(\roman*),itemsep=2pt]
-  \item $n\ge 7$ and $|F|\ge n+1$;
+  \item $n\ge 7$ and $|F|\ge n$ (with the $q=n$ boundary certified
+    computationally at $n=7,8$ and proved unconditionally for all prime powers
+    $n\ge 9$ in Proposition~\ref{prop:schreier-boundary});
   \item $n=6$ and $|F|\ge 10$ (or $F\in\{\F_7,\F_9\}$, certified computationally);
   \item $n=5$ and $|F|\ge 14$ (or $F\in\{\F_{11},\F_{13}\}$, certified
     computationally).
@@ -177,7 +181,7 @@ Regime & Non-fibre cliques & Proved rigidity cutoff & Finite exceptions ($q\ge n
 $n=4$ & --- & Never rigid ($\Sym(D_F)$) & All $q$ \\
 $n=5$ (Bol $5$-web) & Size $\le 10$ (Thm.~\ref{thm:ten-clique}) & $|F|\ge 14$\newline($q=11,13$ certified) & $q=5,7,8,9$ \\
 $n=6$ (partial linear space) & None & $|F|\ge 10$\newline($q=7,9$ certified) & $q=8$ only \\
-$n\ge 7$ (partial linear space) & None & $|F|\ge n+1$ (size $\ge 3$) & None ($q\ge n+1$) \\
+$n\ge 7$ (partial linear space) & None & $|F|\ge n$ (size $\ge 2$;\newline $q=n\in\{7,8\}$ certified) & None ($q\ge n$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -855,7 +859,7 @@ $q=n-1$, $G_n(\F_{n-1})$ is nonempty and edgeless, with $|V|=(n-3)!$.)
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Reported small-order boundary for $G_5(\F_q)$, $G_6(\F_q)$, and $G_7(\F_7)$ ($q\ge n$; upper bounds certified via \texttt{nauty}).}
+\caption{Reported small-order boundary for $G_5(\F_q)$, $G_6(\F_q)$, and the $q=n$ base cases $G_7(\F_7),G_8(\F_8)$ ($q\ge n$; upper bounds certified via \texttt{nauty}).}
 \label{tab:boundary}
 \begin{tabular}{@{}l r r r r >{\raggedright\arraybackslash}p{6.0cm}@{}}
 \toprule
@@ -873,6 +877,7 @@ $G_6(\F_8)$ & $120$ & $4320$ & $2160$ & $2$ & $S_6/S_3^{\mathrm{reg}}$, $N/H\con
 $G_6(\F_9)$ & $210$ & $1440$ & $1440$ & $1$ & Rigid \\
 \midrule
 $G_7(\F_7)$ & $120$ & $5040$ & $5040$ & $1$ & Rigid (triangle-free $7$-regular at $q=n$) \\
+$G_8(\F_8)$ & $720$ & $120960$ & $120960$ & $1$ & Rigid (girth-$6$ $8$-regular at $q=n$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -960,6 +965,57 @@ $B$), and commuting with $S_5$ and Frobenius.
 For each $u=(x,y)\in B$, edge-by-edge verification confirms that $u$ and
 $(x^3,y^3)$ have identical neighbourhoods in $A$; \texttt{nauty} certifies
 $|\Aut(G_5(\F_9))|=480$.
+\end{proof}
+
+\begin{proposition}[The $q=n$ Schreier-graph boundary]\label{prop:schreier-boundary}
+For every prime power $n\ge 7$ and every field $F'$, any graph isomorphism
+$G_n(\F_n)\to G_n(F')$ forces $F'\cong\F_n$ and is uniquely induced by
+$S_n\times\Iso(\F_n,F')$. In particular,
+$\Aut(G_n(\F_n))\cong S_n\times\Aut(\F_n)$.
+\end{proposition}
+\begin{proof}
+Since $|V(G_n(F'))|=\prod_{j=2}^{n-2}(|F'|-j)$ is strictly increasing in $|F'|$
+for $|F'|\ge n-1$ and equals $(n-2)!=|V(G_n(\F_n))|$ only at $|F'|=n$, any
+isomorphism $G_n(\F_n)\to G_n(F')$ forces $F'\cong\F_n$; it suffices to
+determine $\Aut(G_n(\F_n))$. For $n\in\{7,8\}$, finite certification
+(Table~\ref{tab:boundary} and Appendix~\ref{sec:verification}) gives
+$|\Aut(G_7(\F_7))|=5040=|S_7|$ and
+$|\Aut(G_8(\F_8))|=120960=|S_8\times\Aut(\F_8)|$.
+
+Assume now that $n\ge 9$ is a prime power. Every $n$-tuple of distinct points
+in $\PP^1(\F_n)$ (of size $n+1$) omits a unique point $p_0\in\PP^1(\F_n)$.
+Prepending $p_0$ identifies $M_{0,n}(\F_n)$ canonically with the right coset
+space $H\backslash S_{n+1}$, where $H=\PGL(2,n)\le S_{n+1}$. Under this
+identification, $\pi_i$ ($1\le i\le n$) replaces $p_i$ by $p_0$, which is right
+multiplication by the star transposition $s_i=(0,i)\in S_{n+1}$. Thus
+$G_n(\F_n)$ is the connected $n$-regular Schreier graph
+$\mathrm{Sch}(H\backslash S_{n+1},S)$ with $S=\{(0,1),\dots,(0,n)\}$.
+
+Any closed non-backtracking walk of length $\ell\le 6$ from $Hg$ corresponds to
+a reduced word $w=s_{i_1}\cdots s_{i_\ell}\in g^{-1}Hg$. Because each $s_i$
+moves only $\{0,i\}$, the product $w$ moves at most $\ell+1\le 7$ points and
+hence fixes at least $(n+1)-7=n-6\ge 3$ points of $\PP^1(\F_n)$. Since
+$g^{-1}Hg\cong\PGL(2,n)$ acts sharply $3$-transitively on $\PP^1(\F_n)$, its
+only element fixing at least $3$ points is the identity, so $w=\mathrm{id}$ in
+$S_{n+1}$. In the star Cayley graph $\mathrm{Cay}(S_{n+1},S)$, the girth is
+$6$ and the only $6$-cycles are the alternating $2$-color hexagons
+$(s_is_j)^3=\mathrm{id}$ ($i\ne j$). Therefore $G_n(\F_n)$ has girth $6$,
+opposite edges of $6$-cycles share the exact same colour, and every pair of
+adjacent edges lies in a unique $6$-cycle.
+
+By connectedness, the equivalence relation generated by opposite edges of
+$6$-cycles recovers the $n$-edge-colouring canonically. Composing any
+$\Phi\in\Aut(G_n(\F_n))$ with an element of $S_n$ yields a colour-preserving
+automorphism of $\mathrm{Sch}(H\backslash S_{n+1},S)$, which is uniquely
+determined by the image of $H$ and corresponds to an element of
+$N_{S_{n+1}}(H)/H$. Finally, if $\tau\in N_{S_{n+1}}(\PGL(2,n))$, composing
+with $\PGL(2,n)$ fixes $0,1,\infty$; then $\tau$ normalizes
+$\mathrm{Stab}(\infty)=\AGL(1,n)$, its unique Sylow $p$-subgroup of
+translations $\{t\mapsto t+b\}$, and its subgroup of dilations
+$\{t\mapsto at\}$, forcing $\tau(x+y)=\tau(x)+\tau(y)$ and
+$\tau(ax)=\tau(a)\tau(x)$, i.e.\ $\tau\in\Aut(\F_n)$. Thus
+$N_{S_{n+1}}(H)/H=\mathrm{P\Gamma L}(2,n)/\PGL(2,n)\cong\Aut(\F_n)$, and
+$\Aut(G_n(\F_n))\cong S_n\times\Aut(\F_n)$.
 \end{proof}
 
 \section{Adjacency-list recognition for \texorpdfstring{$n\ge 6$}{n>=6}}
@@ -1168,14 +1224,6 @@ $n-3\ge d+2$ (i.e.\ $n\ge d+5$), and disjoint fibres from different classes
 share at most one common transversal whenever $n-4\ge d+2$ (i.e.\ $n\ge d+6$).
 For $d=1$, these recover $n\ge 6$ and $n\ge 7$ verbatim.
 
-\begin{problem}[The $q=n$ Schreier-graph boundary]
-When $q=n$ is a prime power with $n\ge 7$, fibres of $G_n(\F_n)$ have size $2$,
-and $G_n(\F_n)$ is a triangle-free $n$-regular Schreier graph on
-$\PGL(2,n)\backslash S_{n+1}$ of order $(n-2)!$. Computation verifies that
-$G_7(\F_7)$ is rigid ($\Aut=S_7$). Is $\Aut(G_n(\F_n))\cong S_n\times\Aut(\F_n)$
-for every prime power $n\ge 7$?
-\end{problem}
-
 \begin{problem}[Computation-free $G_5(\F_{11})$ and $G_5(\F_{13})$]
 Theorem~\ref{thm:ten-clique} proves $|C|\le 10$ unconditionally for $G_5(F)$,
 leaving $q=11$ and $q=13$ dependent on finite certification among rigid finite
@@ -1197,11 +1245,12 @@ and to the forgetful-map graphs on $X(d+1,n)(F)$ for $d\ge 2$ and $n\ge d+5$?
 \label{sec:verification}
 
 The stable-range proofs of Theorems~\ref{thm:main} ($|F|\ge 14$ for $n=5$,
-$|F|\ge 10$ for $n=6$, $|F|\ge n+1$ for $n\ge 7$), \ref{thm:k-of-n},
+$|F|\ge 10$ for $n=6$, $|F|\ge n+1$ for $n\ge 7$, plus all prime powers $q=n\ge 9$
+via Proposition~\ref{prop:schreier-boundary}), \ref{thm:k-of-n},
 \ref{thm:recognition}, and the upper bounds plus $\Q(\omega)$ sharpness of
 Theorem~\ref{thm:ten-clique} are written mathematics independent of
 computation. The finite extensions ($G_5(\F_{11}),G_5(\F_{13}),G_6(\F_7),G_6(\F_9),
-G_{6,5}(\F_7),G_{6,5}(\F_8),G_7(\F_7)$), finite attainment clauses in
+G_{6,5}(\F_7),G_{6,5}(\F_8),G_7(\F_7),G_8(\F_8)$), finite attainment clauses in
 Theorem~\ref{thm:ten-clique}(i)--(iv), symbolic cross-checks of
 \eqref{eq:chasles}--\eqref{eq:char2-dx} and Table~\ref{tab:char3}, the
 $G_5(\F_9)$ piecewise-Frobenius check, the $\F_8$ normalizer quotients, and the
@@ -1240,11 +1289,11 @@ Replay: \texttt{python3 verification/g5\_ten\_clique\_and\_boundary.py}\\
 \medskip\noindent\begin{minipage}{\linewidth}
 \textbf{Higher-$n$ boundary and $k$-of-$n$ census.}
 Harmonic and char-$3$ sharpness, $G_5(\F_9)$ piecewise Frobenius, $n=6$
-boundary ($q=7,8,9$), $G_7(\F_7)$, $G_7(\F_8)$ common transversals, and
-$G_{6,5},G_{6,4}$ hierarchy.
+boundary ($q=7,8,9$), $G_7(\F_7)$, $G_8(\F_8)$, $G_7(\F_8)$ common transversals,
+and $G_{6,5},G_{6,4}$ hierarchy.
 \begin{flushleft}\footnotesize
 Files: \path{verification/m0n_boundary_and_hierarchy.py}, \path{verification/m0n_boundary_and_hierarchy.json}\\
-JSON SHA-256: \texttt{651a426d48ba76853de8ccdd71308f8e4c2ebbea6928b4e5249fa544772d9e5f}\\
+JSON SHA-256: \texttt{9e1cf9a48eeb15e3bb537a64c7400569596c08ca714449c423762c763caa15ab}\\
 Replay: \texttt{python3 verification/m0n\_boundary\_and\_hierarchy.py}\\
 \hspace*{3.4em}\texttt{-{}-check verification/m0n\_boundary\_and\_hierarchy.json}
 \end{flushleft}

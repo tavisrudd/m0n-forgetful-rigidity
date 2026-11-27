@@ -9,7 +9,7 @@ Certifies:
    Frobenius on the remaining 12 vertices, verified edge-by-edge as an automorphism of G5(F_9).
 3. n = 6 boundary: G6(F_7) rigid (720), G6(F_8) index 2 (4320, fibre-preserving, 6(J6-I6)
    orthogonal 6-class intersection matrix), G6(F_9) rigid (1440).
-4. n = 7 checks: G7(F_7) rigid (5040, q = n); G7(F_8) common-transversal separation {0,2} vs {0,1}.
+4. n = 7, 8 Schreier-boundary checks: G7(F_7) rigid (5040, q = n), G8(F_8) rigid (120960, q = n); G7(F_8) common-transversal separation {0,2} vs {0,1}.
 5. k-of-n hierarchy at n = 6: G_{6,5}(F_q) rigid at q = 7, 8, 9; G_{6,4}(F_7) non-rigid (48 = 2*24).
 
 Replay (working directory verification/):
@@ -217,6 +217,7 @@ def main():
         ],
         n7_checks=dict(
             g7_f7=check_graph_aut(7, 7, 7),
+            g8_f8=check_graph_aut(8, 8, 8),
             g7_f8_transversals=check_g7_f8_transversals(),
         ),
         k_of_n_hierarchy=[

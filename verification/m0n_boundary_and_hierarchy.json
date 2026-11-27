@@ -159,6 +159,16 @@
     2
    ],
    "vertices": 360
+  },
+  "g8_f8": {
+   "aut": 120960,
+   "edges": 2880,
+   "index": 1,
+   "k": 8,
+   "n": 8,
+   "predicted": 120960,
+   "q": 8,
+   "vertices": 720
   }
  },
  "schema": "m0n-boundary-and-hierarchy/1",
