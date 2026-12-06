@@ -97,6 +97,16 @@ nix-shell -p nauty 'python3.withPackages (p: [p.sympy])' --run 'make verify'
 - `.zenodo.json` — Zenodo deposition metadata;
 - `LICENSE` — CC BY 4.0 license.
 
+## AI assistance
+
+This project was developed with extensive assistance from Google Gemini, OpenAI
+Codex, and Anthropic Claude. Under the author's direction, the systems assisted
+throughout with proof exploration, literature research, symbolic and finite
+computation, code development, verification, and manuscript drafting and
+revision. The author assumes responsibility for the manuscript and its
+accompanying artifacts; this draft remains subject to author and external
+review.
+
 ## Citation
 
 Archival Zenodo DOI: [`10.5281/zenodo.24607948`](https://doi.org/10.5281/zenodo.24607948).
