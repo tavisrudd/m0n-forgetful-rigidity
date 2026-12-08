@@ -1,6 +1,6 @@
 # Combinatorial Rigidity of Forgetful-Map Graphs on $M_{0,n}(F)$
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24607948-blue.svg)](https://doi.org/10.5281/zenodo.24607948)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24607948-blue.svg)](https://doi.org/10.5281/zenodo.24607948) · Originally published 2026-11-27 ([10.5281/zenodo.24607949](https://doi.org/10.5281/zenodo.24607949))
 
 [**Open the manuscript (PDF) →**](m0n_forgetful_rigidity.pdf)
 
