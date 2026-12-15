@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24607948-blue.svg)](https://doi.org/10.5281/zenodo.24607948) · Originally published 2026-11-27 ([10.5281/zenodo.24607949](https://doi.org/10.5281/zenodo.24607949))
 
-[**Open the manuscript (PDF) →**](m0n_forgetful_rigidity.pdf)
+[**Open the manuscript (PDF) →**](https://tavisrudd.github.io/m0n-forgetful-rigidity/m0n_forgetful_rigidity.pdf)
 
 For $n \ge 5$ and a field $F$, let $M_{0,n}(F)$ be the moduli space of $n$
 ordered distinct points on $\mathbb{P}^1(F)$ modulo $\mathrm{PGL}(2,F)$, and
