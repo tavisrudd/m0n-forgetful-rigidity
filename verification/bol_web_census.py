@@ -227,7 +227,8 @@ def run(q):
         assert all(preserves(g, edges) for g in gens)
         assert closure_order(gens, n) == order, (q, name)
         rec['aut_' + name] = order
-    # Largest clique contained in no single coordinate fibre.
+    # Largest clique contained in no single coordinate fibre, whatever its fibre sizes. The maxima with
+    # four vertices on a fibre are recorded by g5_ten_clique_and_boundary.py.
     for name, k, edges in (('G4', 4, e4), ('G5', 5, e5)):
         rec['max_nonfibre_clique_' + name] = max_nonfibre_clique(words, k, edges, n)
     # Aut(G4) cap Stab(conic partition): incidence graph with block vertices for c4 classes

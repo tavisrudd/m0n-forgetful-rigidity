@@ -1,0 +1,1738 @@
+% Scoped symbol definitions for "Combinatorial Rigidity of Forgetful-Map Graphs on M_{0,n}(F)".
+
+% --- Abstract ---
+\ReaderSymbol{paper-start}{n}
+  {Number of marked points}{Positive integer}
+  {The number of ordered points in a configuration.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{F}
+  {Base field}{Field, finite or infinite}
+  {The field from which the points of the projective line are taken.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{F'}
+  {Second field}{Field}
+  {The field of the graph on the other side of an isomorphism. It is not assumed to be isomorphic to $F$.}
+  {}
+  {thm:main}
+\ReaderSymbol{paper-start}{M_{0,n}}
+  {Space of configurations}{Set}
+  {$M_{0,n}(F)$ consists of the ordered $n$-tuples of distinct points of $\PP^1(F)$, where two tuples count as the same when a projective map carries one to the other. The second subscript is the number of points.}
+  {}
+  {sec:intro}
+\ReaderAlias{paper-start}{M_{0,n}}{M_{0,n-1}}
+\ReaderSymbol{paper-start}{G_n}
+  {Forgetful-map graph}{Undirected graph}
+  {Its vertices are the configurations in $M_{0,n}(F)$. Two are joined when they agree after the same marked point has been forgotten in both. The subscript is the number of marked points.}
+  {}
+  {passage:graph}
+\ReaderAlias{paper-start}{G_n}{G_4, G_5, G_6, G_7, G_8}
+\ReaderSymbol{paper-start}{\PP^1}
+  {Projective line}{Set of points}
+  {$\PP^1(F)$ is the field $F$ together with one point $\infty$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{\PGL}
+  {Projective linear group}{Group}
+  {$\PGL(2,F)$ is the group of the maps $t\mapsto(at+b)/(ct+d)$ with $ad\ne bc$. For any three distinct points and any three distinct images there is exactly one such map.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{S_n}
+  {Symmetric group}{Group}
+  {All permutations of as many objects as the subscript says. $S_n$ permutes the marked points.}
+  {}
+  {sec:intro}
+\ReaderAlias{paper-start}{S_n}{S_2, S_3, S_4, S_5, S_6, S_7, S_8}
+\ReaderSymbol{paper-start}{\Aut}
+  {Automorphism group}{Group}
+  {The structure-preserving permutations of a graph, a field or a group, according to the argument.}
+  {}
+  {thm:main}
+\ReaderSymbol{paper-start}{\Iso}
+  {Field isomorphisms}{Set}
+  {$\Iso(F,F')$ is the set of field isomorphisms from $F$ to $F'$. It is empty when the fields are not isomorphic.}
+  {}
+  {thm:main}
+\ReaderSymbol{paper-start}{\F_q}
+  {Finite field}{Field}
+  {The field with the number of elements shown in the subscript.}
+  {}
+  {thm:main}
+\ReaderAlias{paper-start}{\F_q}{\F_4, \F_5, \F_7, \F_8, \F_9, \F_{11}, \F_{13}, \F_{16}, \F_{17}, \F_{25}, \F_{27}, \F_p, \F_n, \F_{n-1}}
+\ReaderSymbol{paper-start}{\R}
+  {Real numbers}{Field}
+  {A field whose only automorphism is the identity.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{q}
+  {Field order}{Prime power}
+  {The number of elements of a finite field.}
+  {}
+  {thm:main}
+\ReaderSymbol{paper-start}{k}
+  {Number of maps used}{Integer from $1$ to $n$}
+  {The number of forgetful maps from which a graph takes its edges.}
+  {}
+  {passage:graph}
+\ReaderSymbol{paper-start}{C}
+  {Non-fibre clique}{Set of vertices}
+  {A set of pairwise adjacent vertices that lies in no single fibre.}
+  {}
+  {thm:ten-clique}
+\ReaderSymbol{paper-start}{\overline{M}_{0,n}}
+  {Compactified moduli space}{Algebraic variety}
+  {The space of stable curves of genus zero with marked points. It contains the space of configurations and adds degenerate curves. The second subscript is the number of marked points.}
+  {}
+  {sec:intro}
+\ReaderAlias{paper-start}{\overline{M}_{0,n}}{\overline{M}_{0,5}}
+\ReaderSymbol{paper-start}{H}
+  {Stabilizer of a point set}{Subgroup of $S_n$}
+  {The permutations of an $n$-element set of points of the projective line that come from projective maps.}
+  {}
+  {prop:normalizer-tower}
+\ReaderSymbol{paper-start}{N_{S_n}}
+  {Normalizer}{Subgroup of $S_n$}
+  {$N_{S_n}(H)$ consists of the permutations $g$ with $gHg^{-1}=H$. The subscript names the group in which the normalizer is taken.}
+  {}
+  {prop:normalizer-tower}
+\ReaderSymbol{paper-start}{O}
+  {Growth bound}{Asymptotic notation}
+  {At most a constant multiple of the expression in brackets, with a constant that does not depend on the input.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{paper-start}{V}
+  {Vertex set}{Set}
+  {The vertices of a graph. Between bars it stands for their number.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{paper-start}{E}
+  {Edge set}{Set}
+  {The edges of a graph. Between bars it stands for their number.}
+  {}
+  {thm:recognition}
+
+% --- Section 1 ---
+\ReaderUse{sec:intro}{paper-start}{n}
+\ReaderUse{sec:intro}{paper-start}{F}
+\ReaderUse{sec:intro}{paper-start}{F'}
+\ReaderUse{sec:intro}{paper-start}{M_{0,n}}
+\ReaderAlias{sec:intro}{M_{0,n}}{M_{0,3}, M_{0,5}}
+\ReaderUse{sec:intro}{paper-start}{G_n}
+\ReaderAlias{sec:intro}{G_n}{G_{n,n}}
+\ReaderUse{sec:intro}{paper-start}{\PP^1}
+\ReaderUse{sec:intro}{paper-start}{\PGL}
+\ReaderUse{sec:intro}{paper-start}{S_n}
+\ReaderUse{sec:intro}{paper-start}{\Aut}
+\ReaderUse{sec:intro}{paper-start}{\Iso}
+\ReaderUse{sec:intro}{paper-start}{\F_q}
+\ReaderUse{sec:intro}{paper-start}{\R}
+\ReaderUse{sec:intro}{paper-start}{q}
+\ReaderUse{sec:intro}{paper-start}{k}
+\ReaderUse{sec:intro}{paper-start}{C}
+\ReaderUse{sec:intro}{paper-start}{\overline{M}_{0,n}}
+\ReaderUse{sec:intro}{paper-start}{O}
+\ReaderUse{sec:intro}{paper-start}{V}
+\ReaderUse{sec:intro}{paper-start}{E}
+\ReaderSymbol{sec:intro}{D_F}
+  {Punctured field}{Subset of $F$}
+  {The field $F$ without $0$ and $1$. These are the values that a coordinate of a normalized configuration can take.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{x_1}
+  {Affine coordinate}{Element of $D_F$}
+  {A marked point of the configuration after the first three have been moved to $0$, $1$ and $\infty$. The subscript numbers the remaining points.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{x_1}{x_{n-3}}
+\ReaderSymbol{sec:intro}{i}
+  {Marking}{Integer from $1$ to $n$}
+  {The position of a marked point in the configuration.}
+  {}
+  {passage:graph}
+\ReaderSymbol{sec:intro}{\pi_i}
+  {Forgetful map}{Map $M_{0,n}(F)\to M_{0,n-1}(F)$}
+  {It leaves out the marked point whose position is the subscript and keeps the others in order.}
+  {}
+  {passage:graph}
+\ReaderAlias{sec:intro}{\pi_i}{\pi_1, \pi_5}
+\ReaderSymbol{sec:intro}{I}
+  {Chosen markings}{Subset of $\{1,\dots,n\}$}
+  {The markings whose forgetful maps give the edges of the graph.}
+  {}
+  {passage:graph}
+\ReaderSymbol{sec:intro}{G_{n,I}}
+  {Partial forgetful-map graph}{Undirected graph}
+  {Its vertices are the configurations in $M_{0,n}(F)$. Two are joined when $\pi_i$ gives the same value for at least one $i\in I$.}
+  {}
+  {passage:graph}
+\ReaderSymbol{sec:intro}{G_{n,k}}
+  {Isomorphism class for a number of maps}{Undirected graph}
+  {The graph $G_{n,I}(F)$ for any set $I$ of $k$ markings. Up to isomorphism only the number $k$ matters. The two subscripts give the number of points and the number of maps.}
+  {}
+  {passage:graph}
+\ReaderAlias{sec:intro}{G_{n,k}}{G_{5,2}, G_{5,3}, G_{5,4}}
+\ReaderSymbol{passage:graph}{p}
+  {Configuration}{Element of $M_{0,n}(F)$}
+  {One of two distinct configurations that are tested for an edge.}
+  {}
+  {passage:graph}
+\ReaderSymbol{passage:graph}{q}
+  {Configuration}{Element of $M_{0,n}(F)$}
+  {The second of the two distinct configurations that are tested for an edge.}
+  {}
+  {passage:graph}
+\ReaderSymbol{sec:intro}{\chi}
+  {Field isomorphism}{Element of $\Iso(F,F')$}
+  {A field isomorphism from $F$ to $F'$. It acts on every coordinate of a configuration.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\phi}
+  {Graph isomorphism}{Bijection of vertex sets}
+  {A bijection from the vertices of $G_n(F)$ to those of $G_n(F')$ that preserves both edges and non-edges.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:intro}{\sigma}
+  {Permutation of the markings}{Element of $S_n$}
+  {The permutation that, with $\chi$, induces the graph isomorphism.}
+  {}
+  {thm:main}
+\ReaderSymbol{sec:intro}{\C}
+  {Complex numbers}{Field}
+  {The field over which Bruno and Mella work.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\Q}
+  {Rational numbers}{Field}
+  {One of the infinite fields given as an example.}
+  {}
+  {thm:k-of-n}
+\ReaderSymbol{sec:intro}{\Sym}
+  {All permutations of a set}{Group}
+  {$\Sym(X)$ is the group of all bijections of the set $X$ to itself.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\PG}
+  {Projective plane}{Point-line geometry}
+  {$\PG(2,F)$ is the projective plane over the field $F$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\omega}
+  {Primitive cube root of unity}{Element of an extension of the prime field}
+  {A root of $\omega^2+\omega+1=0$. Some fields contain one and some do not.}
+  {}
+  {thm:ten-clique}
+\ReaderSymbol{sec:intro}{L}
+  {Fibre with four clique points}{Fibre of $c_0$}
+  {The set of vertices with $c_0=a$. In the case $n=5$ the argument starts from such a fibre that holds four points of the clique.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{c_0}
+  {First coordinate for five points}{Function on $M_{0,5}(F)$}
+  {The coordinate $x$ of the vertex $(0,1,\infty,x,y)$.}
+  {}
+  {eq:five-coords}
+\ReaderSymbol{sec:intro}{a}
+  {Value on the fibre}{Element of $D_F$}
+  {The value of $c_0$ on $L$. It is also the cross-ratio of the four projected points.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\Stab_{S_4}}
+  {Stabilizer of a cross-ratio}{Subgroup of $S_4$}
+  {$\Stab_{S_4}(a)$ consists of the permutations of four points that leave their cross-ratio equal to $a$.}
+  {}
+  {sec:n5}
+\ReaderSymbol{sec:intro}{V_4}
+  {Klein four-group}{Normal subgroup of $S_4$}
+  {The identity and the three products of two disjoint transpositions of four objects.}
+  {}
+  {sec:n5}
+\ReaderSymbol{sec:intro}{\Gamma_{n,I}}
+  {Natural semilinear group}{Group}
+  {The expected symmetries of $G_{n,I}(F)$: the permutations of the markings that keep $I$ as a set, with the field automorphisms.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{\Gamma_{n,I}}{\Gamma_{5,I}}
+\ReaderSymbol{sec:intro}{S_I}
+  {Permutations of the chosen markings}{Group}
+  {The permutations of the markings in $I$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{S_{I^c}}
+  {Permutations of the other markings}{Group}
+  {The permutations of the markings outside $I$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{C_2}
+  {Cyclic group of order two}{Group}
+  {The group with two elements.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{F^\times}
+  {Multiplicative group}{Abelian group}
+  {The nonzero elements of the field, with multiplication.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{F^\times}{\F_5^\times}
+\ReaderSymbol{sec:intro}{t}
+  {Coordinate}{Nonzero element of $F$}
+  {The variable of the map $t\mapsto t^{-1}$, which exchanges $0$ and $\infty$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\varphi}
+  {Euler function}{Function on positive integers}
+  {$\varphi(m)$ is the number of integers from $1$ to $m$ that have no common factor with $m$. The multiplicative group of $\F_q$ has $\varphi(q-1)$ automorphisms.}
+  {}
+  {thm:k-of-n}
+\ReaderSymbol{sec:intro}{C_6}
+  {Cycle with six vertices}{Graph}
+  {Six vertices in a ring, each joined to its two neighbours.}
+  {}
+  {sec:intro}
+\ReaderSymbol{passage:related}{n}
+  {Index of the webs}{Positive integer}
+  {In the cited work on webs the number of marked points is $n+3$. In the result of Bruno and Mella it is $n$.}
+  {}
+  {passage:related}
+\ReaderSymbol{passage:related}{M_{0,n+3}}
+  {Space of configurations}{Real or complex manifold}
+  {The ordered $(n+3)$-tuples of distinct points of the projective line up to projective maps.}
+  {}
+  {passage:related}
+\ReaderSymbol{passage:related}{\mathcal{W}_{0,n+3}}
+  {Web of the forgetful maps}{Set of $n+3$ families of curves}
+  {The curves along which one of the $n+3$ forgetful maps is constant.}
+  {}
+  {passage:related}
+\ReaderSymbol{passage:related}{k}
+  {Number of families in a net}{Positive integer}
+  {A $k$-net consists of $k$ disjoint families of lines such that a point where lines of two families meet lies on one line of every family.}
+  {}
+  {passage:related}
+\ReaderSymbol{passage:related}{K}
+  {Field of the plane}{Field}
+  {The field over which the cited paper takes its projective plane.}
+  {}
+  {passage:related}
+\ReaderSymbol{passage:related}{X}
+  {Unknown}{Variable}
+  {The variable of the equation satisfied by the cross-ratio of a $4$-net.}
+  {}
+  {passage:related}
+
+% --- Section 2 ---
+\ReaderUse{sec:algebra}{paper-start}{n}
+\ReaderUse{sec:algebra}{paper-start}{F}
+\ReaderSymbol{sec:algebra}{F'}
+  {Target field}{Field}
+  {The field to which the bijections of labels and of configurations lead. It is not assumed to be isomorphic to $F$.}
+  {}
+  {lem:isotopy}
+\ReaderUse{sec:algebra}{paper-start}{M_{0,n}}
+\ReaderAlias{sec:algebra}{M_{0,n}}{M_{0,4}}
+\ReaderUse{sec:algebra}{paper-start}{G_n}
+\ReaderUse{sec:algebra}{paper-start}{\Iso}
+\ReaderSymbol{sec:algebra}{D_F}
+  {Punctured field}{Subset of the field in the subscript}
+  {The field named in the subscript without $0$ and $1$. These are the values that a coordinate of a normalized configuration can take.}
+  {}
+  {sec:algebra}
+\ReaderAlias{sec:algebra}{D_F}{D_{F'}}
+\ReaderUse{sec:algebra}{sec:intro}{x_1}
+\ReaderAlias{sec:algebra}{x_1}{x_j, x_{n-4}}
+\ReaderUse{sec:algebra}{sec:intro}{i}
+\ReaderUse{sec:algebra}{sec:intro}{\pi_i}
+\ReaderAlias{sec:algebra}{\pi_i}{\pi_j}
+\ReaderUse{sec:algebra}{sec:intro}{F^\times}
+\ReaderAlias{sec:algebra}{F^\times}{(F')^\times}
+\ReaderSymbol{sec:algebra}{j}
+  {Second index}{Positive integer}
+  {A marking different from $i$. As the subscript of a coordinate it numbers the affine coordinates.}
+  {}
+  {lem:unique-agree}
+\ReaderSymbol{sec:algebra}{p}
+  {Configuration}{Element of $M_{0,n}(F)$}
+  {A vertex of the graph, given by its normalized tuple.}
+  {}
+  {sec:algebra}
+\ReaderSymbol{sec:algebra}{q}
+  {Second configuration}{Element of $M_{0,n}(F)$}
+  {A vertex of the graph different from $p$.}
+  {}
+  {lem:unique-agree}
+\ReaderSymbol{sec:algebra}{z}
+  {Shorter configuration}{Element of $M_{0,n-1}(F)$}
+  {The common image under $\pi_i$ of the points of a fibre.}
+  {}
+  {sec:algebra}
+\ReaderSymbol{sec:algebra}{\cP_i}
+  {Fibration class}{Partition of $M_{0,n}(F)$}
+  {All fibres of the forgetful map whose marking is the subscript. They are disjoint and cover every vertex.}
+  {}
+  {sec:algebra}
+\ReaderAlias{sec:algebra}{\cP_i}{\cP_n, \cP_{n-1}}
+\ReaderSymbol{sec:algebra}{\cF}
+  {All fibres}{Set of fibres}
+  {The fibres of all $n$ forgetful maps together.}
+  {}
+  {sec:algebra}
+\ReaderSymbol{sec:algebra}{x}
+  {First coordinate for five points}{Element of $D_F$}
+  {The fourth marked point after the first three have been moved to $0$, $1$ and $\infty$.}
+  {}
+  {sec:algebra}
+\ReaderSymbol{sec:algebra}{y}
+  {Second coordinate for five points}{Element of $D_F$}
+  {The fifth marked point after the first three have been moved to $0$, $1$ and $\infty$. It differs from $x$.}
+  {}
+  {sec:algebra}
+\ReaderSymbol{sec:algebra}{c_0}
+  {Coordinate that forgets the fifth point}{Function on $M_{0,5}(F)$}
+  {The value $x$.}
+  {}
+  {eq:five-coords}
+\ReaderSymbol{sec:algebra}{c_1}
+  {Coordinate that forgets the fourth point}{Function on $M_{0,5}(F)$}
+  {The value $y$.}
+  {}
+  {eq:five-coords}
+\ReaderSymbol{sec:algebra}{c_2}
+  {Coordinate that forgets the second point}{Function on $M_{0,5}(F)$}
+  {The quotient $x/y$.}
+  {}
+  {eq:five-coords}
+\ReaderSymbol{sec:algebra}{c_3}
+  {Coordinate that forgets the first point}{Function on $M_{0,5}(F)$}
+  {The quotient $(x-1)/(y-1)$.}
+  {}
+  {eq:five-coords}
+\ReaderSymbol{sec:algebra}{c_4}
+  {Coordinate that forgets the third point}{Function on $M_{0,5}(F)$}
+  {The quotient $c_2/c_3$. It is constant on the conics of a pencil.}
+  {}
+  {eq:five-coords}
+\ReaderSymbol{lem:isotopy}{\alpha}
+  {Relabelling of the numerators}{Bijection $D_F\to D_{F'}$}
+  {A bijection of labels. The lemma shows that it equals $\beta$ and $\gamma$.}
+  {}
+  {lem:isotopy}
+\ReaderSymbol{lem:isotopy}{\beta}
+  {Relabelling of the denominators}{Bijection $D_F\to D_{F'}$}
+  {A bijection of labels. The lemma shows that it equals $\alpha$ and $\gamma$.}
+  {}
+  {lem:isotopy}
+\ReaderSymbol{lem:isotopy}{\gamma}
+  {Relabelling of the quotients}{Bijection $D_F\to D_{F'}$}
+  {A bijection of labels that sends each quotient $x/y$ to $\alpha(x)/\beta(y)$.}
+  {}
+  {eq:mult}
+\ReaderSymbol{lem:isotopy}{x}
+  {Numerator}{Element of $D_F$}
+  {An element of the field other than $0$ and $1$.}
+  {}
+  {eq:mult}
+\ReaderSymbol{lem:isotopy}{y}
+  {Denominator}{Element of $D_F$}
+  {An element of the field other than $0$, $1$ and $x$.}
+  {}
+  {eq:mult}
+\ReaderUse{proof-lem:isotopy}{lem:isotopy}{\alpha}
+\ReaderUse{proof-lem:isotopy}{lem:isotopy}{\beta}
+\ReaderSymbol{proof-lem:isotopy}{\gamma}
+  {Relabelling of the quotients}{Map $F^\times\to(F')^\times$}
+  {The bijection of the lemma, extended by $\gamma(1)=1$.}
+  {}
+  {proof-lem:isotopy}
+\ReaderSymbol{proof-lem:isotopy}{x}
+  {Numerator}{Element of $D_F$}
+  {An element of $D_F$. In the substitution $x=ry$ it is the product of the other two.}
+  {}
+  {proof-lem:isotopy}
+\ReaderSymbol{proof-lem:isotopy}{y}
+  {Auxiliary element}{Element of $D_F$}
+  {An element of $D_F$ chosen so that the products in the argument avoid $1$.}
+  {}
+  {proof-lem:isotopy}
+\ReaderSymbol{proof-lem:isotopy}{h}
+  {Common relabelling}{Bijection $D_F\to D_{F'}$}
+  {The map $\alpha$, which equals $\beta$.}
+  {}
+  {proof-lem:isotopy}
+\ReaderSymbol{proof-lem:isotopy}{r}
+  {First factor}{Element of $F^\times$}
+  {A nonzero element other than $1$, at which $\gamma$ is tested.}
+  {}
+  {proof-lem:isotopy}
+\ReaderSymbol{proof-lem:isotopy}{s}
+  {Second factor}{Element of $F^\times$}
+  {A nonzero element other than $1$ whose product with $r$ is not $1$.}
+  {}
+  {proof-lem:isotopy}
+\ReaderSymbol{proof-lem:isotopy}{A}
+  {Constant ratio}{Element of $(F')^\times$}
+  {The value of $h(x)/\gamma(x)$, which does not depend on $x$. The proof shows that it is $1$.}
+  {}
+  {proof-lem:isotopy}
+\ReaderUse{lem:field-iso}{lem:isotopy}{\alpha}
+\ReaderUse{lem:field-iso}{lem:isotopy}{\beta}
+\ReaderUse{lem:field-iso}{lem:isotopy}{\gamma}
+\ReaderUse{lem:field-iso}{lem:isotopy}{x}
+\ReaderUse{lem:field-iso}{lem:isotopy}{y}
+\ReaderSymbol{lem:field-iso}{\delta}
+  {Relabelling of the shifted quotients}{Bijection $D_F\to D_{F'}$}
+  {A bijection of labels that sends each value $(x-1)/(y-1)$ to $(\alpha(x)-1)/(\beta(y)-1)$.}
+  {}
+  {eq:shift}
+\ReaderSymbol{lem:field-iso}{\chi}
+  {Resulting field isomorphism}{Element of $\Iso(F,F')$}
+  {The one field isomorphism whose restriction to $D_F$ is each of the four bijections.}
+  {}
+  {lem:field-iso}
+\ReaderUse{proof-lem:field-iso}{lem:isotopy}{\alpha}
+\ReaderUse{proof-lem:field-iso}{lem:isotopy}{\beta}
+\ReaderUse{proof-lem:field-iso}{lem:isotopy}{\gamma}
+\ReaderUse{proof-lem:field-iso}{lem:field-iso}{\delta}
+\ReaderSymbol{proof-lem:field-iso}{\chi}
+  {Multiplicative map}{Group isomorphism $F^\times\to(F')^\times$}
+  {The common extension of $\alpha$, $\beta$ and $\gamma$. The proof extends it by $\chi(0)=0$ and shows that it respects addition.}
+  {}
+  {proof-lem:field-iso}
+\ReaderSymbol{proof-lem:field-iso}{\eta}
+  {Reflected relabelling}{Bijection $D_F\to D_{F'}$}
+  {The map $z\mapsto1-\chi(1-z)$.}
+  {}
+  {proof-lem:field-iso}
+\ReaderSymbol{proof-lem:field-iso}{\lambda}
+  {Second multiplicative map}{Group isomorphism $F^\times\to(F')^\times$}
+  {The common extension of $\eta$ and $\delta$. The proof shows that it equals $\chi$.}
+  {}
+  {proof-lem:field-iso}
+\ReaderSymbol{proof-lem:field-iso}{z}
+  {Field element}{Element of $F$}
+  {The element at which the two multiplicative maps are compared. It is taken in $D_F$ until $\chi$ is extended to $0$.}
+  {}
+  {proof-lem:field-iso}
+\ReaderSymbol{proof-lem:field-iso}{w}
+  {Second field element}{Element of $D_F$}
+  {First the element with $y=1-w$, later the element $-z/(1-z)$.}
+  {}
+  {proof-lem:field-iso}
+\ReaderSymbol{proof-lem:field-iso}{x}
+  {Field element}{Element of a field}
+  {In the substitution it is $1-z$. In the remark on elements of order two it is any solution of $x^2=1$.}
+  {}
+  {proof-lem:field-iso}
+\ReaderSymbol{proof-lem:field-iso}{y}
+  {Substituted denominator}{Element of $D_F$}
+  {The element $1-w$ in equation (3).}
+  {}
+  {proof-lem:field-iso}
+\ReaderSymbol{proof-lem:field-iso}{a}
+  {First summand}{Element of $F$}
+  {One of two field elements whose images are added.}
+  {}
+  {proof-lem:field-iso}
+\ReaderSymbol{proof-lem:field-iso}{b}
+  {Second summand}{Element of $F$}
+  {The other field element whose image is added.}
+  {}
+  {proof-lem:field-iso}
+\ReaderSymbol{prop:stabilizer}{I}
+  {Markings of the preserved partitions}{Subset of $\{1,\dots,n\}$ with $n-1$ or $n$ elements}
+  {The markings whose partitions into fibres the bijection carries over to partitions of the same kind.}
+  {}
+  {prop:stabilizer}
+\ReaderSymbol{prop:stabilizer}{k}
+  {Number of preserved partitions}{Either $n-1$ or $n$}
+  {The number of markings in $I$, and so the number of partitions into fibres that the bijection carries over.}
+  {}
+  {prop:stabilizer}
+\ReaderUse{prop:stabilizer}{sec:intro}{S_I}
+\ReaderSymbol{prop:stabilizer}{\phi}
+  {Partition-preserving bijection}{Bijection $M_{0,n}(F)\to M_{0,n}(F')$}
+  {A bijection of vertices that carries the chosen partitions into fibres to the corresponding partitions over $F'$, possibly in another order.}
+  {}
+  {prop:stabilizer}
+\ReaderSymbol{prop:stabilizer}{\cP'_i}
+  {Fibration class over the second field}{Partition of $M_{0,n}(F')$}
+  {All fibres of the forgetful map whose marking is the subscript, on the configurations over $F'$.}
+  {}
+  {prop:stabilizer}
+\ReaderSymbol{prop:stabilizer}{\sigma}
+  {Permutation of the markings}{Element of $S_I$}
+  {The permutation of the chosen markings that, with $\chi$, induces $\phi$.}
+  {}
+  {prop:stabilizer}
+\ReaderSymbol{prop:stabilizer}{\chi}
+  {Field isomorphism}{Element of $\Iso(F,F')$}
+  {The field isomorphism that, with $\sigma$, induces $\phi$.}
+  {}
+  {prop:stabilizer}
+\ReaderUse{proof-prop:stabilizer}{prop:stabilizer}{I}
+\ReaderUse{proof-prop:stabilizer}{prop:stabilizer}{k}
+\ReaderUse{proof-prop:stabilizer}{prop:stabilizer}{S_I}
+\ReaderUse{proof-prop:stabilizer}{prop:stabilizer}{\phi}
+\ReaderUse{proof-prop:stabilizer}{prop:stabilizer}{\cP'_i}
+\ReaderUse{proof-prop:stabilizer}{prop:stabilizer}{\sigma}
+\ReaderSymbol{proof-prop:stabilizer}{\alpha}
+  {Map of the first labels}{Bijection $D_F\to D_{F'}$}
+  {Where $\phi$ sends the fibres of the first coordinate.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{\beta}
+  {Map of the second labels}{Bijection $D_F\to D_{F'}$}
+  {Where $\phi$ sends the fibres of the second coordinate.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{\gamma}
+  {Map of the third labels}{Bijection $D_F\to D_{F'}$}
+  {Where $\phi$ sends the fibres of the quotient $x/y$.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{\delta}
+  {Map of the fourth labels}{Bijection $D_F\to D_{F'}$}
+  {Where $\phi$ sends the fibres of the quotient $(x-1)/(y-1)$.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{\chi}
+  {Field isomorphism}{Element of $\Iso(F,F')$}
+  {For $n=5$ the common extension of the four maps of labels. For $n\ge6$ the isomorphism that belongs to $\phi_n$.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{\chi'}
+  {Field isomorphism of the other projection}{Element of $\Iso(F,F')$}
+  {The isomorphism that belongs to $\phi_{n-1}$. The proof shows that it equals $\chi$.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{m}
+  {Size of an induced fibre}{Integer at least $3$, or infinite}
+  {The number of points in a fibre of $M_{0,n-1}(F)$. It is $|F|-(n-3)$ for a finite field.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{\phi_n}
+  {Induced map after forgetting the last coordinate}{Bijection $M_{0,n-1}(F)\to M_{0,n-1}(F')$}
+  {The map that $\phi$ induces on the fibres in $\cP_n$.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{\phi_{n-1}}
+  {Induced map after forgetting the coordinate before it}{Bijection $M_{0,n-1}(F)\to M_{0,n-1}(F')$}
+  {The map that $\phi$ induces on the fibres in $\cP_{n-1}$.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{U}
+  {Induced fibre}{Subset of $M_{0,n-1}(F)$}
+  {A fibre of the forgetful map $\pi_i$ on configurations with one point fewer.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{K_{m,m}}
+  {Complete bipartite graph}{Graph}
+  {Two sets of $m$ vertices with every vertex of one joined to every vertex of the other.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{L}
+  {Fibre}{Element of $\cP_n$}
+  {One of two fibres that are compared.}
+  {}
+  {proof-prop:stabilizer}
+\ReaderSymbol{proof-prop:stabilizer}{L'}
+  {Second fibre}{Element of $\cP_n$}
+  {The other fibre that is compared.}
+  {}
+  {proof-prop:stabilizer}
+
+% --- Section 3 ---
+\ReaderUse{sec:n5}{paper-start}{n}
+\ReaderUse{sec:n5}{paper-start}{F}
+\ReaderUse{sec:n5}{paper-start}{G_n}
+\ReaderUse{sec:n5}{paper-start}{S_n}
+\ReaderUse{sec:n5}{paper-start}{\F_q}
+\ReaderUse{sec:n5}{paper-start}{\Aut}
+\ReaderUse{sec:n5}{paper-start}{M_{0,n}}
+\ReaderAlias{sec:n5}{M_{0,n}}{M_{0,5}}
+\ReaderUse{sec:n5}{sec:intro}{D_F}
+\ReaderUse{sec:n5}{sec:intro}{\omega}
+\ReaderUse{sec:n5}{sec:intro}{V_4}
+\ReaderUse{sec:n5}{sec:intro}{\Stab_{S_4}}
+\ReaderUse{sec:n5}{sec:algebra}{c_0}
+\ReaderUse{sec:n5}{sec:algebra}{c_1}
+\ReaderUse{sec:n5}{sec:algebra}{c_2}
+\ReaderUse{sec:n5}{sec:algebra}{c_3}
+\ReaderUse{sec:n5}{sec:algebra}{c_4}
+\ReaderUse{sec:n5}{sec:algebra}{x}
+\ReaderUse{sec:n5}{sec:algebra}{y}
+\ReaderUse{sec:n5}{sec:algebra}{\cF}
+\ReaderSymbol{sec:n5}{\cP_i}
+  {Fibration class}{Partition of $M_{0,5}(F)$}
+  {All fibres of the coordinate $c_i$. The subscript runs from $0$ to $4$.}
+  {}
+  {lem:n5-partitions}
+\ReaderAlias{sec:n5}{\cP_i}{\cP_0, \cP_4}
+\ReaderSymbol{sec:n5}{\Q}
+  {Rational numbers}{Field}
+  {$\Q(\omega)$ is the field obtained by adding a primitive cube root of unity to the rational numbers.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{sec:n5}{a}
+  {Value on the fibre}{Element of $D_F$}
+  {The value of $c_0$ on the fibre that holds four points of the clique. It is also the cross-ratio of the four projected points.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{sec:n5}{x_0}
+  {First coordinate of the outside point}{Element of $D_F$ other than $a$}
+  {The value of $c_0$ at the fixed clique point $P$ outside the fibre.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{sec:n5}{y_0}
+  {Second coordinate of the outside point}{Element of $D_F$ other than $x_0$}
+  {The value of $c_1$ at the fixed clique point $P$ outside the fibre.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{sec:n5}{y_i}
+  {Projected points}{Elements of $F$}
+  {The second coordinate of the point of the fibre that agrees with $P$ in $c_i$, for $i$ from $1$ to $4$. For a legal point it lies in $D_F$ and differs from $a$.}
+  {}
+  {eq:proj}
+\ReaderAlias{sec:n5}{y_i}{y_1, y_2, y_3, y_4}
+\ReaderSymbol{sec:n5}{T_1}
+  {Classes of three-cycles}{Set of two permutations in $S_4$}
+  {The $3$-cycles that lead to the same equation for $P$ in characteristic $3$. The subscript numbers the four classes.}
+  {}
+  {tab:char3}
+\ReaderAlias{sec:n5}{T_1}{T_2, T_3, T_4}
+\ReaderSymbol{sec:n5}{D_1}
+  {Classes of derangements}{Set of three permutations in $S_4$}
+  {The permutations without a fixed point that lead to the same equation for $P$ in characteristic $3$. The subscript numbers the three classes.}
+  {}
+  {tab:char3}
+\ReaderAlias{sec:n5}{D_1}{D_2, D_3, D_i, D_j}
+\ReaderSymbol{sec:n5}{P_1}
+  {Points of the explicit clique}{Elements of $M_{0,5}(\Q(\omega))$}
+  {The ten pairwise adjacent points of the table, numbered by the subscript.}
+  {}
+  {tab:ten-clique}
+\ReaderAlias{sec:n5}{P_1}{P_2, P_3, P_4, P_5, P_6, P_7, P_8, P_9, P_{10}}
+\ReaderSymbol{thm:ten-clique}{C}
+  {Non-fibre clique}{Set of vertices of $G_5(F)$}
+  {A set of pairwise adjacent vertices that lies in no single fibre.}
+  {}
+  {sec:n5}
+\ReaderSymbol{thm:ten-clique}{L}
+  {Fibre}{Set of vertices}
+  {A fibre of one of the five forgetful maps that holds four points of the clique.}
+  {}
+  {thm:ten-clique}
+\ReaderUse{proof-thm:ten-clique}{thm:ten-clique}{C}
+\ReaderSymbol{proof-thm:ten-clique}{L}
+  {Fibre}{Set of vertices}
+  {In Step 1 any fibre, and the one that is shown to hold four clique points. From Step 2 on, the fibre $c_0=a$ with four clique points.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{proof-thm:ten-clique}{P}
+  {Fixed outside point}{Point of $C$ outside $L$}
+  {The clique point with which the other outside points are compared.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{proof-thm:ten-clique}{v}
+  {Clique point}{Element of $C$}
+  {The point whose five fibres divide the rest of the clique.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{proof-thm:ten-clique}{Q}
+  {Outside clique point}{Point of $C$ outside $L$}
+  {Any clique point outside the fibre, with coordinates $(x,y)$. It projects onto the same four points of $L$ as $P$.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{proof-thm:ten-clique}{Q_{\sigma_i}}
+  {Point with a given permutation}{Point outside $L$}
+  {The only possible outside point whose permutation is the one in the subscript.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderAlias{proof-thm:ten-clique}{Q_{\sigma_i}}{Q_{\sigma_1}, Q_{\sigma_2}, Q_{\sigma_3}, Q_\pi}
+\ReaderSymbol{proof-thm:ten-clique}{\pi_Q}
+  {Permutation of an outside point}{Element of $S_4$}
+  {It records in which order $Q$ meets the four projected points of $P$: $y_i(Q)=y_{\pi_Q(i)}$.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{proof-thm:ten-clique}{y_{\pi_Q(1)}}
+  {Projected point after the permutation}{Element of $F$}
+  {The projected point of $P$ whose index is the image of a number under the permutation in the subscript.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderAlias{proof-thm:ten-clique}{y_{\pi_Q(1)}}{y_{\pi_Q(2)}, y_{\pi_Q(3)}, y_{\pi_Q(4)}, y_{\sigma_i(1)}, y_{\sigma_i(2)}, y_{\sigma_i(3)}, y_{\pi(3)}}
+\ReaderSymbol{proof-thm:ten-clique}{\pi}
+  {Permutation}{Element of $S_4$}
+  {A permutation of the four projected points.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{proof-thm:ten-clique}{\sigma_i}
+  {Double transpositions}{Elements of $V_4$}
+  {The three permutations $(12)(34)$, $(13)(24)$ and $(14)(23)$, numbered by the subscript.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderAlias{proof-thm:ten-clique}{\sigma_i}{\sigma_1, \sigma_2, \sigma_3}
+\ReaderSymbol{proof-thm:ten-clique}{i}
+  {Index}{Positive integer}
+  {It numbers the projected points, the double transpositions or the classes of derangements, according to the letter that carries it.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{proof-thm:ten-clique}{j}
+  {Second index}{One of $1,2,3$}
+  {It numbers the classes of derangements.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{proof-thm:ten-clique}{A_4}
+  {Alternating group}{Subgroup of $S_4$ of order $12$}
+  {The even permutations of four objects.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{proof-thm:ten-clique}{D_4}
+  {Dihedral group}{Subgroup of $S_4$ of order $8$}
+  {The stabilizer of the cross-ratio $-1$ when the characteristic is neither $2$ nor $3$.}
+  {}
+  {proof-thm:ten-clique}
+\ReaderSymbol{lem:n5-partitions}{D_5}
+  {Disjointness graph}{Simple graph on $\cF$}
+  {Its vertices are the fibres of $G_5(F)$. Two are joined when they have no point in common.}
+  {}
+  {lem:n5-partitions}
+\ReaderSymbol{lem:n5-partitions}{N_{D_5}}
+  {Neighbours among the fibres}{Set of fibres}
+  {$N_{D_5}(A)$ is the set of fibres disjoint from $A$.}
+  {}
+  {lem:n5-partitions}
+\ReaderSymbol{lem:n5-partitions}{A}
+  {Fibre}{Vertex of $D_5$}
+  {One of two disjoint fibres.}
+  {}
+  {lem:n5-partitions}
+\ReaderSymbol{lem:n5-partitions}{B}
+  {Second fibre}{Vertex of $D_5$}
+  {The other of two disjoint fibres.}
+  {}
+  {lem:n5-partitions}
+\ReaderUse{proof-lem:n5-partitions}{lem:n5-partitions}{D_5}
+\ReaderSymbol{proof-lem:n5-partitions}{A}
+  {Fibre}{Vertex of $D_5$}
+  {First a fibre outside the class $\cP_i$, later a member of a clique that meets two classes.}
+  {}
+  {proof-lem:n5-partitions}
+\ReaderSymbol{proof-lem:n5-partitions}{B}
+  {Fibre of another class}{Vertex of $D_5$}
+  {A member of the clique whose class differs from that of $A$.}
+  {}
+  {proof-lem:n5-partitions}
+\ReaderSymbol{proof-lem:n5-partitions}{a}
+  {Value of the first coordinate}{Element of $D_F$}
+  {The constant value of the first coordinate on a fibre.}
+  {}
+  {proof-lem:n5-partitions}
+\ReaderSymbol{proof-lem:n5-partitions}{b}
+  {Value of the second coordinate}{Element of $D_F$}
+  {The constant value of the second coordinate on a fibre.}
+  {}
+  {proof-lem:n5-partitions}
+\ReaderUse{proof-thm:main}{paper-start}{F'}
+\ReaderUse{proof-thm:main}{paper-start}{q}
+\ReaderSymbol{proof-thm:main}{\phi}
+  {Graph isomorphism}{Bijection of vertex sets}
+  {An isomorphism from $G_5(F)$ to $G_5(F')$.}
+  {}
+  {proof-thm:main}
+\ReaderSymbol{proof-thm:main}{q'}
+  {Order of the second field}{Prime power}
+  {The number of elements of $F'$ when it is finite.}
+  {}
+  {proof-thm:main}
+\ReaderSymbol{proof-thm:main}{\cF'}
+  {All fibres over the second field}{Set of fibres}
+  {The fibres of $G_5(F')$.}
+  {}
+  {proof-thm:main}
+\ReaderSymbol{proof-thm:main}{\cP'_0}
+  {Fibration classes over the second field}{Partitions of $M_{0,5}(F')$}
+  {All fibres over $F'$ of the coordinate whose index is the subscript.}
+  {}
+  {proof-thm:main}
+\ReaderAlias{proof-thm:main}{\cP'_0}{\cP'_4}
+
+% --- Section 4 ---
+\ReaderUse{sec:n6}{paper-start}{n}
+\ReaderUse{sec:n6}{paper-start}{F}
+\ReaderUse{sec:n6}{paper-start}{F'}
+\ReaderUse{sec:n6}{paper-start}{M_{0,n}}
+\ReaderUse{sec:n6}{paper-start}{G_n}
+\ReaderUse{sec:n6}{paper-start}{\PP^1}
+\ReaderUse{sec:n6}{paper-start}{\PGL}
+\ReaderUse{sec:n6}{paper-start}{\Aut}
+\ReaderUse{sec:n6}{paper-start}{\Iso}
+\ReaderUse{sec:n6}{paper-start}{\F_q}
+\ReaderUse{sec:n6}{paper-start}{k}
+\ReaderUse{sec:n6}{sec:intro}{D_F}
+\ReaderUse{sec:n6}{sec:intro}{I}
+\ReaderUse{sec:n6}{sec:intro}{i}
+\ReaderUse{sec:n6}{sec:intro}{\pi_i}
+\ReaderAlias{sec:n6}{\pi_i}{\pi_j, \pi_k}
+\ReaderUse{sec:n6}{sec:intro}{G_{n,I}}
+\ReaderUse{sec:n6}{sec:intro}{G_{n,k}}
+\ReaderAlias{sec:n6}{G_{n,k}}{G_{6,5}}
+\ReaderUse{sec:n6}{sec:intro}{S_I}
+\ReaderUse{sec:n6}{sec:intro}{\sigma}
+\ReaderUse{sec:n6}{sec:intro}{\chi}
+\ReaderUse{sec:n6}{sec:algebra}{\cP_i}
+\ReaderAlias{sec:n6}{\cP_i}{\cP_j, \cP_m}
+\ReaderUse{sec:n6}{prop:stabilizer}{\cP'_i}
+\ReaderSymbol{sec:n6}{\cF}
+  {All fibres}{Set of fibres}
+  {The fibres of the forgetful maps whose markings lie in $I$.}
+  {}
+  {sec:n6}
+\ReaderSymbol{sec:n6}{\cF'}
+  {All fibres over the second field}{Set of fibres}
+  {The fibres of $G_{n,I}(F')$.}
+  {}
+  {sec:n6}
+\ReaderSymbol{sec:n6}{\phi}
+  {Graph isomorphism}{Bijection of vertex sets}
+  {An isomorphism from $G_{n,I}(F)$ to $G_{n,I}(F')$.}
+  {}
+  {sec:n6}
+\ReaderSymbol{sec:n6}{j}
+  {Second index}{Positive integer}
+  {A marking different from $i$. In the product for the number of vertices it is the running index.}
+  {}
+  {lem:transversals}
+\ReaderSymbol{sec:n6}{L}
+  {Fibre}{Element of $\cF$}
+  {One of two disjoint fibres.}
+  {}
+  {sec:n6}
+\ReaderSymbol{sec:n6}{L'}
+  {Second fibre}{Element of $\cF$}
+  {The other of two disjoint fibres.}
+  {}
+  {sec:n6}
+\ReaderSymbol{sec:n6}{M}
+  {Common transversal}{Element of $\cF$}
+  {A fibre that meets both $L$ and $L'$.}
+  {}
+  {sec:n6}
+\ReaderSymbol{lem:no-triangles}{u}
+  {End of an edge}{Vertex}
+  {One of two adjacent vertices.}
+  {}
+  {lem:no-triangles}
+\ReaderSymbol{lem:no-triangles}{v}
+  {Other end of the edge}{Vertex}
+  {A vertex adjacent to $u$.}
+  {}
+  {lem:no-triangles}
+\ReaderSymbol{lem:no-triangles}{N}
+  {Neighbourhood}{Set of vertices}
+  {$N(u)$ is the set of vertices adjacent to $u$.}
+  {}
+  {lem:no-triangles}
+\ReaderSymbol{proof-lem:no-triangles}{p}
+  {First vertex of the triangle}{Element of $M_{0,n}(F)$}
+  {A configuration. With a subscript the letter denotes its marked point at that position, after normalization.}
+  {}
+  {proof-lem:no-triangles}
+\ReaderAlias{proof-lem:no-triangles}{p}{p_i}
+\ReaderSymbol{proof-lem:no-triangles}{q}
+  {Second vertex of the triangle}{Element of $M_{0,n}(F)$}
+  {A configuration. With a subscript the letter denotes its marked point at that position, after normalization.}
+  {}
+  {proof-lem:no-triangles}
+\ReaderAlias{proof-lem:no-triangles}{q}{q_i}
+\ReaderSymbol{proof-lem:no-triangles}{r}
+  {Third vertex of the triangle}{Element of $M_{0,n}(F)$}
+  {A configuration. With a subscript the letter denotes its marked point at that position, after normalization.}
+  {}
+  {proof-lem:no-triangles}
+\ReaderAlias{proof-lem:no-triangles}{r}{r_i}
+\ReaderSymbol{proof-lem:no-triangles}{i}
+  {Marking of the first edge}{Integer from $1$ to $n$}
+  {The forgotten marking under which $p$ and $q$ agree.}
+  {}
+  {proof-lem:no-triangles}
+\ReaderSymbol{proof-lem:no-triangles}{j}
+  {Marking of the second edge}{Integer from $1$ to $n$}
+  {The forgotten marking under which $p$ and $r$ agree.}
+  {}
+  {proof-lem:no-triangles}
+\ReaderSymbol{proof-lem:no-triangles}{k}
+  {Marking of the third edge}{Integer from $1$ to $n$}
+  {The forgotten marking under which $q$ and $r$ agree.}
+  {}
+  {proof-lem:no-triangles}
+\ReaderSymbol{lem:transversals}{G_{n-1,I\setminus\{i\}}}
+  {Graph with one marking fewer}{Undirected graph on $M_{0,n-1}(F)$}
+  {The marking $i$ is gone. Two configurations are joined when they agree after one of the other markings in $I$ has been forgotten.}
+  {}
+  {lem:transversals}
+\ReaderSymbol{lem:transversals}{\tau}
+  {Threshold}{Positive integer}
+  {The largest number of common transversals that the lemma allows for fibres of different classes: $1$ for $n\ge7$, and $k-2$ for $n=6$.}
+  {}
+  {lem:transversals}
+\ReaderSymbol{lem:transversals}{\sim}
+  {Linked fibres}{Relation on $\cF$}
+  {$L\sim L'$ says that the two fibres are disjoint and have more than $\tau$ common transversals.}
+  {}
+  {lem:transversals}
+\ReaderUse{proof-lem:transversals}{lem:transversals}{G_{n-1,I\setminus\{i\}}}
+\ReaderUse{proof-lem:transversals}{lem:transversals}{\tau}
+\ReaderUse{proof-lem:transversals}{lem:transversals}{\sim}
+\ReaderSymbol{proof-lem:transversals}{m}
+  {Marking of a transversal}{Element of $I$}
+  {The marking that the fibre $M$ forgets. A subscript distinguishes two such markings.}
+  {}
+  {proof-lem:transversals}
+\ReaderAlias{proof-lem:transversals}{m}{m_1, m_2}
+\ReaderSymbol{proof-lem:transversals}{M_1}
+  {Two common transversals}{Elements of $\cF$}
+  {Common transversals that forget the markings $m_1$ and $m_2$.}
+  {}
+  {proof-lem:transversals}
+\ReaderAlias{proof-lem:transversals}{M_1}{M_2}
+\ReaderSymbol{proof-lem:transversals}{r}
+  {Marking}{Integer from $1$ to $n$}
+  {The running index of the marked points.}
+  {}
+  {proof-lem:transversals}
+\ReaderSymbol{proof-lem:transversals}{z_r}
+  {Fixed points of the first fibre}{Points of $\PP^1(F)$}
+  {The marked points that all configurations in $L$ share. The subscript is the marking.}
+  {}
+  {proof-lem:transversals}
+\ReaderAlias{proof-lem:transversals}{z_r}{z_j, z_{m_1}}
+\ReaderSymbol{proof-lem:transversals}{w_r}
+  {Fixed points of the second fibre}{Points of $\PP^1(F)$}
+  {In part (i), the marked points that all configurations in $L'$ share. The subscript is the marking.}
+  {}
+  {proof-lem:transversals}
+\ReaderAlias{proof-lem:transversals}{w_r}{w_i, w_{m_1}}
+\ReaderSymbol{proof-lem:transversals}{z'_j}
+  {Changed point of the second fibre}{Point of $\PP^1(F)$}
+  {In part (ii), the marked point $j$ of $L'$. It is the only one that differs from the points of $L$.}
+  {}
+  {proof-lem:transversals}
+\ReaderSymbol{proof-lem:transversals}{p}
+  {Meeting point with the first fibre}{Element of $L$}
+  {The configuration where $M$ meets $L$.}
+  {}
+  {proof-lem:transversals}
+\ReaderSymbol{proof-lem:transversals}{p'}
+  {Meeting point with the second fibre}{Element of $L'$}
+  {The configuration where $M$ meets $L'$.}
+  {}
+  {proof-lem:transversals}
+\ReaderSymbol{proof-lem:transversals}{t}
+  {Free position}{Point of $\PP^1(F)$}
+  {A value of marking $i$ that is allowed in both fibres. Each one gives a common transversal.}
+  {}
+  {proof-lem:transversals}
+\ReaderUse{passage:diagonal}{sec:intro}{x_1}
+\ReaderAlias{passage:diagonal}{x_1}{x_j}
+\ReaderUse{passage:diagonal}{sec:intro}{\Sym}
+\ReaderUse{passage:diagonal}{sec:intro}{\Gamma_{n,I}}
+\ReaderSymbol{passage:diagonal}{y_1}
+  {Coordinate of the second configuration}{Element of $D_F$}
+  {An affine coordinate of the configuration that is compared with $(x_1,\dots,x_{n-3})$.}
+  {}
+  {passage:diagonal}
+\ReaderAlias{passage:diagonal}{y_1}{y_{n-3}}
+\ReaderSymbol{passage:diagonal}{\psi}
+  {Relabelling of the field}{Element of $\Sym(D_F)$}
+  {A permutation of $D_F$ that is applied to every affine coordinate.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{g}
+  {Semilinear symmetry}{Element of $\Gamma_{n,I}(F)$}
+  {A pair $(\sigma,\chi)$ that is assumed to act like $\psi$ on every coordinate.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{\sigma}
+  {Permutation of the markings}{Permutation of $\{1,\dots,n\}$ that keeps $I$}
+  {The first part of $g$. The proof shows that it moves only the first three markings.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{\chi}
+  {Field automorphism}{Element of $\Aut(F)$}
+  {The second part of $g$. For a finite field it raises every element to the power $p^j$.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{j}
+  {Index}{Integer}
+  {First the marking of an affine coordinate. In the count for finite fields it is the exponent in $\chi(t)=t^{p^j}$.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{j'}
+  {Image of a marking}{Integer from $4$ to $n$}
+  {A marking of an affine coordinate different from $j$.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{\mu}
+  {Anharmonic map}{One of six maps of $\PP^1(F)$}
+  {A projective map that permutes $0$, $1$ and $\infty$. The six maps are $t$, $1-t$, $1/t$, $1/(1-t)$, $1-1/t$ and $t/(t-1)$.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{S_3}
+  {Group of the anharmonic maps}{Group of order $6$}
+  {The projective maps that permute $0$, $1$ and $\infty$.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{t}
+  {Field element}{Element of $D_F$}
+  {The element at which the maps are evaluated.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{\tau}
+  {Transposition}{Element of $\Sym(D_F)$}
+  {The permutation that exchanges $a$ and $b$ and fixes every other element.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{a}
+  {First exchanged element}{Element of $D_F$}
+  {One of the two elements that $\tau$ exchanges.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{b}
+  {Second exchanged element}{Element of $D_F$}
+  {The other element that $\tau$ exchanges.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{S}
+  {Elements left fixed}{Subset of $D_F$}
+  {The set $D_F$ without $a$ and $b$.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{q}
+  {Field order}{Prime power, at least $7$}
+  {The number of elements of $F$ when it is finite.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{p}
+  {Characteristic}{Prime}
+  {The prime in $q=p^e$.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{e}
+  {Degree of the field}{Positive integer}
+  {The exponent in $q=p^e$.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{F^\chi}
+  {Fixed field}{Subfield of $F$}
+  {The elements that $\chi$ leaves unchanged.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{x}
+  {First test element}{Element of $S$}
+  {A field element used to test whether a map respects sums and products.}
+  {}
+  {passage:diagonal}
+\ReaderSymbol{passage:diagonal}{y}
+  {Second test element}{Element of $S$}
+  {The other field element of the test.}
+  {}
+  {passage:diagonal}
+\ReaderUse{passage:multiplicative}{sec:intro}{x_1}
+\ReaderAlias{passage:multiplicative}{x_1}{x_2, x_j}
+\ReaderUse{passage:multiplicative}{sec:intro}{F^\times}
+\ReaderUse{passage:multiplicative}{sec:intro}{\Gamma_{n,I}}
+\ReaderUse{passage:multiplicative}{sec:intro}{S_{I^c}}
+\ReaderSymbol{passage:multiplicative}{\psi}
+  {Multiplicative automorphism}{Element of $\Aut(F^\times)$}
+  {A permutation of the nonzero elements that respects multiplication. It is applied to every affine coordinate.}
+  {}
+  {passage:multiplicative}
+\ReaderSymbol{passage:multiplicative}{t}
+  {Point of the projective line}{Element of $\PP^1(F)$}
+  {The variable of the maps $t\mapsto t/x_1$ and $t\mapsto t^{-1}$.}
+  {}
+  {passage:multiplicative}
+
+% --- Section 5 ---
+\ReaderUse{sec:boundary}{paper-start}{n}
+\ReaderUse{sec:boundary}{paper-start}{F}
+\ReaderUse{sec:boundary}{paper-start}{F'}
+\ReaderUse{sec:boundary}{paper-start}{M_{0,n}}
+\ReaderAlias{sec:boundary}{M_{0,n}}{M_{0,5}}
+\ReaderUse{sec:boundary}{paper-start}{G_n}
+\ReaderUse{sec:boundary}{paper-start}{\PP^1}
+\ReaderUse{sec:boundary}{paper-start}{\PGL}
+\ReaderUse{sec:boundary}{paper-start}{S_n}
+\ReaderAlias{sec:boundary}{S_n}{S_{n+1}}
+\ReaderUse{sec:boundary}{paper-start}{\Aut}
+\ReaderUse{sec:boundary}{paper-start}{\Iso}
+\ReaderUse{sec:boundary}{paper-start}{\F_q}
+\ReaderUse{sec:boundary}{paper-start}{q}
+\ReaderUse{sec:boundary}{paper-start}{V}
+\ReaderUse{sec:boundary}{paper-start}{H}
+\ReaderSymbol{sec:boundary}{N_{S_n}}
+  {Normalizer}{Subgroup of the symmetric group in the subscript}
+  {$N_{S_n}(H)$ consists of the permutations $g$ in $S_n$ with $gHg^{-1}=H$. The subscript names the group in which the normalizer is taken.}
+  {}
+  {prop:normalizer-tower}
+\ReaderAlias{sec:boundary}{N_{S_n}}{N_{S_5}, N_{S_6}, N_{S_7}, N_{S_{n+1}}}
+\ReaderUse{sec:boundary}{sec:intro}{\Sym}
+\ReaderUse{sec:boundary}{sec:intro}{V_4}
+\ReaderUse{sec:boundary}{sec:intro}{F^\times}
+\ReaderAlias{sec:boundary}{F^\times}{\F_8^\times}
+\ReaderUse{sec:boundary}{sec:algebra}{x}
+\ReaderUse{sec:boundary}{sec:algebra}{y}
+\ReaderUse{sec:boundary}{sec:algebra}{c_0}
+\ReaderUse{sec:boundary}{sec:algebra}{c_1}
+\ReaderSymbol{sec:boundary}{c_i}
+  {Coordinates for five points}{Functions on $M_{0,5}(F)$}
+  {The five cross-ratios $x$, $y$, $x/y$, $(x-1)/(y-1)$ and $c_2/c_3$, for $i$ from $0$ to $4$.}
+  {}
+  {eq:five-coords}
+\ReaderSymbol{sec:boundary}{i}
+  {Index}{Integer}
+  {It numbers the coordinates, the classes of fibres or the marked points, according to the letter that carries it.}
+  {}
+  {sec:boundary}
+\ReaderSymbol{sec:boundary}{j}
+  {Second index}{Integer}
+  {It numbers the classes of the second partition or the marked points. In a product it is the running index.}
+  {}
+  {sec:boundary}
+\ReaderSymbol{tab:boundary}{N}
+  {Normalizer}{Subgroup of $S_n$}
+  {In the table, short for $N_{S_n}(H)$.}
+  {}
+  {prop:normalizer-tower}
+\ReaderSymbol{sec:boundary}{K_6}
+  {Complete graph}{Graph with six vertices}
+  {Every pair of its six vertices is joined.}
+  {}
+  {tab:boundary}
+\ReaderSymbol{sec:boundary}{D_3}
+  {Dihedral group}{Group}
+  {The group of symmetries of a regular polygon with as many vertices as the subscript says. Its order is twice that number.}
+  {}
+  {prop:normalizer-tower}
+\ReaderAlias{sec:boundary}{D_3}{D_7}
+\ReaderSymbol{sec:boundary}{C_2}
+  {Cyclic group}{Group}
+  {The cyclic group with as many elements as the subscript says.}
+  {}
+  {prop:normalizer-tower}
+\ReaderAlias{sec:boundary}{C_2}{C_3}
+\ReaderSymbol{sec:boundary}{S_3^{\mathrm{reg}}}
+  {Regular symmetric group}{Subgroup of $S_6$}
+  {The group $S_3$ acting on six points so that exactly one element carries any point to any other.}
+  {}
+  {prop:normalizer-tower}
+\ReaderSymbol{sec:boundary}{J_6}
+  {All-ones matrix}{Matrix with six rows and columns}
+  {Every entry is $1$.}
+  {}
+  {sec:boundary}
+\ReaderSymbol{sec:boundary}{I_6}
+  {Identity matrix}{Matrix with six rows and columns}
+  {Its diagonal entries are $1$ and all others are $0$.}
+  {}
+  {sec:boundary}
+\ReaderSymbol{sec:boundary}{\cP_i}
+  {Fibration classes}{Sets of fibres of $G_6(\F_8)$}
+  {The fibres of the forgetful map whose marking is the subscript.}
+  {}
+  {sec:boundary}
+\ReaderAlias{sec:boundary}{\cP_i}{\cP_1, \cP_6}
+\ReaderSymbol{sec:boundary}{\cQ_j}
+  {Second system of classes}{Sets of fibres of $G_6(\F_8)$}
+  {The images of the six fibration classes under the extra involution, numbered by the subscript.}
+  {}
+  {sec:boundary}
+\ReaderAlias{sec:boundary}{\cQ_j}{\cQ_1, \cQ_6}
+\ReaderSymbol{sec:boundary}{R_0}
+  {Two systems of classes}{Partitions of the $180$ fibres into $6$ classes}
+  {$R_0$ is the system of the six forgetful maps and $R_1$ is its image under the extra involution.}
+  {}
+  {sec:boundary}
+\ReaderAlias{sec:boundary}{R_0}{R_1}
+\ReaderSymbol{prop:normalizer-tower}{t}
+  {Point of the projective line}{Element of $\PP^1(\F_q)$}
+  {The variable of the projective maps that generate $H$.}
+  {}
+  {prop:normalizer-tower}
+\ReaderSymbol{prop:normalizer-tower}{\zeta}
+  {Generator}{Element of $\F_8^\times$}
+  {A generator of the multiplicative group of $\F_8$, which has order $7$.}
+  {}
+  {prop:normalizer-tower}
+\ReaderSymbol{prop:normalizer-tower}{\AGL}
+  {Affine group of the line}{Group}
+  {$\AGL(1,7)$ consists of the maps $t\mapsto at+b$ with $a\ne0$ over the field with seven elements.}
+  {}
+  {prop:normalizer-tower}
+\ReaderSymbol{prop:piecewise-frob}{A}
+  {Vertices on the five fibres}{Set of $30$ vertices}
+  {The vertices at which some coordinate $c_i$ equals $-1$.}
+  {}
+  {prop:piecewise-frob}
+\ReaderSymbol{prop:piecewise-frob}{B}
+  {Remaining vertices}{Set of $12$ vertices}
+  {The vertices at which no coordinate equals $-1$.}
+  {}
+  {prop:piecewise-frob}
+\ReaderSymbol{prop:piecewise-frob}{\iota}
+  {Piecewise Frobenius map}{Involution of $M_{0,5}(\F_9)$}
+  {It fixes every vertex of $A$ and cubes both coordinates of the vertices of $B$.}
+  {}
+  {prop:piecewise-frob}
+\ReaderUse{proof-prop:piecewise-frob}{prop:piecewise-frob}{A}
+\ReaderUse{proof-prop:piecewise-frob}{prop:piecewise-frob}{B}
+\ReaderUse{proof-prop:piecewise-frob}{prop:piecewise-frob}{\iota}
+\ReaderSymbol{proof-prop:piecewise-frob}{u}
+  {Moved vertex}{Element of $B$}
+  {A vertex $(x,y)$ whose neighbours in $A$ are compared with those of $(x^3,y^3)$.}
+  {}
+  {proof-prop:piecewise-frob}
+\ReaderSymbol{proof-prop:schreier-boundary}{H}
+  {Projective group as permutations}{Subgroup of $S_{n+1}$}
+  {The group $\PGL(2,n)$ acting on the $n+1$ points of $\PP^1(\F_n)$.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{p_0}
+  {Omitted point}{Point of $\PP^1(\F_n)$}
+  {The one point of the projective line that the configuration does not use.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{p_i}
+  {Marked point}{Point of $\PP^1(\F_n)$}
+  {The point at the position in the subscript.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{\pi_i}
+  {Forgetful map}{Map $M_{0,n}(\F_n)\to M_{0,n-1}(\F_n)$}
+  {Its fibres have two points here. Passing to the other point of the fibre replaces $p_i$ by $p_0$.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{s_i}
+  {Star transpositions}{Elements of $S_{n+1}$}
+  {The transposition that exchanges position $0$ with the position in the subscript.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderAlias{proof-prop:schreier-boundary}{s_i}{s_j, s_{i_1}, s_{i_\ell}}
+\ReaderSymbol{proof-prop:schreier-boundary}{S}
+  {Generating set}{Set of $n$ transpositions}
+  {The star transpositions $(0,1),\dots,(0,n)$.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{\ell}
+  {Length of the walk}{Integer from $1$ to $6$}
+  {The number of steps of a closed walk.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{g}
+  {Coset representative}{Element of $S_{n+1}$}
+  {The walk starts at the vertex $Hg$.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{w}
+  {Product along the walk}{Element of $S_{n+1}$}
+  {The product of the transpositions used in the steps of the walk.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{\Phi}
+  {Graph automorphism}{Element of $\Aut(G_n(\F_n))$}
+  {Any automorphism of the graph.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{\tau}
+  {Normalizing permutation}{Element of $S_{n+1}$}
+  {A permutation of $\PP^1(\F_n)$ that normalizes $\PGL(2,n)$. After a correction it fixes $0$, $1$ and $\infty$.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{\AGL}
+  {Affine group of the line}{Subgroup of $\PGL(2,n)$}
+  {$\AGL(1,n)$ consists of the maps $t\mapsto at+b$ with $a\ne0$ over $\F_n$. It is the stabilizer of $\infty$.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{p}
+  {Characteristic}{Prime}
+  {The prime of which $n$ is a power.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{t}
+  {Field element}{Element of $\F_n$}
+  {The variable of the translations and dilations.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{a}
+  {Factor of a dilation}{Nonzero element of $\F_n$}
+  {The factor in $t\mapsto at$.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{b}
+  {Step of a translation}{Element of $\F_n$}
+  {The summand in $t\mapsto t+b$.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{x}
+  {Field element}{Element of $\F_n$}
+  {An element at which sums and products are tested.}
+  {}
+  {proof-prop:schreier-boundary}
+\ReaderSymbol{proof-prop:schreier-boundary}{y}
+  {Second field element}{Element of $\F_n$}
+  {The other summand in the test.}
+  {}
+  {proof-prop:schreier-boundary}
+
+% --- Section 6 ---
+\ReaderUse{sec:algorithm}{paper-start}{n}
+\ReaderUse{sec:algorithm}{paper-start}{F}
+\ReaderUse{sec:algorithm}{paper-start}{M_{0,n}}
+\ReaderUse{sec:algorithm}{paper-start}{G_n}
+\ReaderUse{sec:algorithm}{paper-start}{\PGL}
+\ReaderUse{sec:algorithm}{paper-start}{\F_q}
+\ReaderUse{sec:algorithm}{paper-start}{q}
+\ReaderUse{sec:algorithm}{paper-start}{O}
+\ReaderUse{sec:algorithm}{paper-start}{V}
+\ReaderUse{sec:algorithm}{paper-start}{E}
+\ReaderUse{sec:algorithm}{sec:intro}{G_{n,k}}
+\ReaderSymbol{thm:recognition}{\zeta}
+  {Generator}{Element of $\F_q^\times$}
+  {A supplied element whose powers are all nonzero elements of $\F_q$.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{\F_q^\times}
+  {Multiplicative group}{Cyclic group of order $q-1$}
+  {The nonzero elements of $\F_q$, with multiplication.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{G}
+  {Input graph}{Simple graph}
+  {The graph that is to be recognized. It is given by lists of neighbours and its vertices carry no coordinates.}
+  {}
+  {thm:recognition}
+\ReaderSymbol{thm:recognition}{\phi}
+  {Recovered coordinates}{Bijection $V\to M_{0,n}(\F_q)$}
+  {The output of the algorithm. It gives each vertex a configuration such that adjacency agrees with $G_n(\F_q)$.}
+  {}
+  {thm:recognition}
+\ReaderUse{proof-thm:recognition}{thm:recognition}{\zeta}
+\ReaderUse{proof-thm:recognition}{thm:recognition}{\F_q^\times}
+\ReaderUse{proof-thm:recognition}{thm:recognition}{G}
+\ReaderUse{proof-thm:recognition}{thm:recognition}{\phi}
+\ReaderSymbol{proof-thm:recognition}{N}
+  {Number of vertices}{Positive integer}
+  {The number of vertices of the input graph.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{N(n)}
+  {Number of vertices for given parameters}{Positive integer}
+  {The number of vertices of $G_n(\F_q)$ as a function of the number of marked points, with $q$ fixed.}
+  {}
+  {proof-thm:recognition}
+\ReaderAlias{proof-thm:recognition}{N(n)}{N(n+1), N(n,q)}
+\ReaderSymbol{proof-thm:recognition}{N(u)}
+  {Neighbourhood}{Set of vertices}
+  {The vertices adjacent to the vertex in brackets.}
+  {}
+  {proof-thm:recognition}
+\ReaderAlias{proof-thm:recognition}{N(u)}{N(v), N(w)}
+\ReaderSymbol{proof-thm:recognition}{M}
+  {Number of edges}{Positive integer}
+  {The number of edges of the input graph.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{M(n,q)}
+  {Number of edges for given parameters}{Positive integer}
+  {The number of edges of $G_n(\F_q)$.}
+  {}
+  {proof-thm:recognition}
+\ReaderAlias{proof-thm:recognition}{M(n,q)}{M(7,q)}
+\ReaderSymbol{proof-thm:recognition}{f}
+  {Size of a fibre}{Integer $q-n+2$}
+  {The number of vertices in each fibre.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{d}
+  {Degree}{Integer $n(f-1)$}
+  {The number of neighbours of each vertex.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{u}
+  {Vertex}{Element of $V$}
+  {A vertex of the input graph.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{v}
+  {Vertex}{Element of $V$}
+  {A vertex of the input graph, or of one of its quotients in Step 4.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{w}
+  {Vertex of the candidate fibre}{Element of $L$}
+  {Its neighbours are scanned to test that $L$ is a clique.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{L}
+  {Fibre}{Set of vertices}
+  {In Step 2 the candidate $\{u,v\}\cup(N(u)\cap N(v))$. From Step 3 on, one of the accepted fibres.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{L'}
+  {Disjoint fibre}{Element of $\cF$}
+  {A fibre without a common point with $L$.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{\cF}
+  {Accepted fibres}{Set of cliques}
+  {The fibres found in Step 2.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{\sim}
+  {Linked fibres}{Relation on $\cF$}
+  {$L\sim L'$ says that the counter for the common transversals of the two fibres exceeds $\tau$.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{\tau}
+  {Threshold}{Positive integer}
+  {It is $1$ for $n\ge7$ and $4$ for $n=6$.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{passage:walk}{M}
+  {Fibre between the two}{Element of $\cF$}
+  {A fibre that meets $L$ in $v$ and $L'$ in $w$.}
+  {}
+  {passage:walk}
+\ReaderSymbol{passage:walk}{v}
+  {First meeting point}{Element of $L$}
+  {The vertex where $M$ meets $L$.}
+  {}
+  {passage:walk}
+\ReaderSymbol{passage:walk}{w}
+  {Second meeting point}{Element of $M$ other than $v$}
+  {The vertex where $M$ meets $L'$.}
+  {}
+  {passage:walk}
+\ReaderSymbol{proof-thm:recognition}{\cP_c}
+  {Recovered classes}{Sets of fibres}
+  {The classes of fibres found in Step 3, numbered from $0$ to $n-1$. During the recursion they are the classes at the current level.}
+  {}
+  {proof-thm:recognition}
+\ReaderAlias{proof-thm:recognition}{\cP_c}{\cP_0, \cP_{n-1}, \cP_{m-1}, \cP_{m-2}}
+\ReaderSymbol{proof-thm:recognition}{c}
+  {Index of a class}{Nonnegative integer}
+  {It numbers the recovered classes.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{m}
+  {Current number of markings}{Integer from $6$ to $n$}
+  {The level of the recursion. It goes down from $n$ in Step 4 and up again in Step 6.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{N_m}
+  {Number of vertices at a level}{Positive integer}
+  {The number of vertices of the quotient with as many markings as the subscript says.}
+  {}
+  {proof-thm:recognition}
+\ReaderAlias{proof-thm:recognition}{N_m}{N_{m-1}, N_5}
+\ReaderSymbol{proof-thm:recognition}{\cP_c^{(m-1)}}
+  {Induced classes}{Partitions of a quotient}
+  {The class numbered by the subscript on the quotient with as many markings as the number in brackets.}
+  {}
+  {proof-thm:recognition}
+\ReaderAlias{proof-thm:recognition}{\cP_c^{(m-1)}}{\cP_0^{(5)}, \cP_1^{(5)}, \cP_2^{(5)}, \cP_3^{(5)}, \cP_4^{(5)}}
+\ReaderSymbol{proof-thm:recognition}{V_5}
+  {Vertices at level five}{Set of $(q-2)(q-3)$ elements}
+  {The vertices of the last quotient.}
+  {}
+  {proof-thm:recognition}
+\ReaderUse{proof-thm:recognition}{sec:algebra}{c_0}
+\ReaderUse{proof-thm:recognition}{sec:algebra}{c_1}
+\ReaderUse{proof-thm:recognition}{sec:algebra}{c_2}
+\ReaderUse{proof-thm:recognition}{sec:algebra}{c_3}
+\ReaderUse{proof-thm:recognition}{sec:algebra}{c_4}
+\ReaderUse{proof-thm:recognition}{sec:algebra}{x}
+\ReaderUse{proof-thm:recognition}{sec:algebra}{y}
+\ReaderSymbol{proof-thm:recognition}{D}
+  {Index alphabet}{Set $\{0,\dots,q-3\}$}
+  {Numbers that stand for the unknown values of a coordinate until the labels are found.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{D_{\F_q}}
+  {Punctured field}{Subset of $\F_q$}
+  {The field without $0$ and $1$.}
+  {}
+  {sec:algebra}
+\ReaderSymbol{proof-thm:recognition}{\Delta}
+  {Diagonal}{Subset of $D^2$}
+  {The pairs with two equal entries.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{i}
+  {Index}{Fibre or integer}
+  {In Step 5 a fibre in $\cP_4^{(5)}$, which from then on is named by an element of $D$. In Step 7 the marking of a forgetful map.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{j}
+  {Second index}{Integer}
+  {In Step 5 an element of $D$. In the product of Step 1 it is the running index.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{i_t}
+  {Chain of indices}{Elements of $D$}
+  {The indices labelled one after another in a trial, starting with $i_0$.}
+  {}
+  {proof-thm:recognition}
+\ReaderAlias{proof-thm:recognition}{i_t}{i_0, i_{t-1}}
+\ReaderSymbol{proof-thm:recognition}{t}
+  {Step of the chain}{Integer from $1$ to $q-3$}
+  {It counts the indices that a trial has labelled after the first.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{R}
+  {Guessed fibre}{Element of $\cP_1^{(5)}$}
+  {The fibre that a trial takes to be $x/y=\zeta$, read as a set of pairs of indices.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{\ell}
+  {Labelling}{Map $D\to D_{\F_q}$}
+  {The assignment of field elements to indices that a trial builds.}
+  {}
+  {proof-thm:recognition}
+\ReaderSymbol{proof-thm:recognition}{\ell^*}
+  {Correct labelling}{Bijection $D\to D_{\F_q}$}
+  {A labelling that comes from actual coordinates of the graph.}
+  {}
+  {proof-thm:recognition}
+\ReaderUse{proof-thm:recognition}{sec:intro}{x_1}
+\ReaderAlias{proof-thm:recognition}{x_1}{x_{m-3}, x_{m-4}, x_{m-5}}
+\ReaderSymbol{proof-thm:recognition}{B}
+  {Fibre that receives a coordinate}{Element of $\cP_{m-2}$}
+  {All its vertices get the one value of $x_{m-4}$ that it does not meet as their new coordinate.}
+  {}
+  {proof-thm:recognition}
+\ReaderUse{proof-thm:recognition}{sec:intro}{\pi_i}
+\ReaderSymbol{rem:product-comparison}{C_4}
+  {Cycle with four vertices}{Graph}
+  {Four vertices in a ring, each joined to its two neighbours.}
+  {}
+  {rem:product-comparison}
+\ReaderSymbol{rem:product-comparison}{\Theta}
+  {Relation of parallel edges}{Relation on the edges of a graph}
+  {In a Cartesian product it relates edges that run in parallel.}
+  {}
+  {rem:product-comparison}
+
+% --- Section 7 ---
+\ReaderUse{sec:remarks}{paper-start}{n}
+\ReaderUse{sec:remarks}{paper-start}{F}
+\ReaderUse{sec:remarks}{paper-start}{M_{0,n}}
+\ReaderUse{sec:remarks}{paper-start}{G_n}
+\ReaderUse{sec:remarks}{paper-start}{\PP^1}
+\ReaderSymbol{sec:remarks}{\PGL}
+  {Projective linear group}{Group}
+  {$\PGL(d+1,F)$ is the group of the projective maps of $\PP^d(F)$, which are induced by the invertible matrices of size $d+1$. For any two ordered $(d+2)$-tuples of points in general linear position exactly one such map carries the first to the second.}
+  {}
+  {sec:remarks}
+\ReaderUse{sec:remarks}{paper-start}{S_n}
+\ReaderSymbol{sec:remarks}{\Aut}
+  {Automorphism group}{Group}
+  {The structure-preserving permutations of a graph, a field or a division ring, according to the argument.}
+  {}
+  {sec:remarks}
+\ReaderUse{sec:remarks}{paper-start}{\F_q}
+\ReaderUse{sec:remarks}{paper-start}{\R}
+\ReaderUse{sec:remarks}{paper-start}{q}
+\ReaderUse{sec:remarks}{paper-start}{C}
+\ReaderUse{sec:remarks}{sec:intro}{\omega}
+\ReaderUse{sec:remarks}{sec:intro}{\pi_i}
+\ReaderAlias{sec:remarks}{\pi_i}{\pi_n}
+\ReaderSymbol{sec:remarks}{p}
+  {Configuration}{Element of $M_{0,n}(F)$}
+  {The configuration that is encoded as a word.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{\mathcal{C}_n}
+  {Projective-configuration code}{Set of words of length $n$}
+  {$\mathcal C_n(F)$ consists of the words $(\pi_1(p),\dots,\pi_n(p))$, one for each configuration $p$.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{d}
+  {Projective dimension}{Positive integer}
+  {The dimension of the projective space that contains the marked points. The rest of the paper has $d=1$.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{\PP^d}
+  {Projective space}{Set of points}
+  {$\PP^d(F)$ consists of the lines through the origin in $F^{d+1}$.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{X}
+  {Space of configurations in higher dimension}{Set}
+  {$X(d+1,n)(F)$ consists of the ordered $n$-tuples of points of $\PP^d(F)$ in general linear position, up to projective maps.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{i}
+  {Marking forgotten by the first fibre}{Integer from $1$ to $n$}
+  {The marking of the first of two forgetful maps.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{j}
+  {Marking forgotten by the second fibre}{Integer from $1$ to $n$}
+  {The marking of the second forgetful map. It differs from $i$.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{m}
+  {Marking forgotten by a transversal}{Integer from $1$ to $n$}
+  {It differs from $i$ and $j$. A subscript distinguishes two such markings.}
+  {}
+  {sec:remarks}
+\ReaderAlias{sec:remarks}{m}{m_1, m_2}
+\ReaderSymbol{sec:remarks}{L}
+  {Fibre}{Fibre of the $i$th map}
+  {One of two disjoint fibres of different classes.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{L'}
+  {Second fibre}{Fibre of the $j$th map}
+  {The other of the two disjoint fibres.}
+  {}
+  {sec:remarks}
+\ReaderSymbol{sec:remarks}{M_1}
+  {Two common transversals}{Fibres}
+  {Fibres of the maps $m_1$ and $m_2$ that meet both $L$ and $L'$.}
+  {}
+  {sec:remarks}
+\ReaderAlias{sec:remarks}{M_1}{M_2}
+\ReaderSymbol{prob:generalizations}{D}
+  {Division ring}{Ring, not commutative}
+  {A ring in which every nonzero element has an inverse, and where the order of a product can matter.}
+  {}
+  {prob:generalizations}
+
+% --- Appendix A ---
+\ReaderUse{sec:verification}{paper-start}{n}
+\ReaderUse{sec:verification}{paper-start}{F}
+\ReaderUse{sec:verification}{paper-start}{G_n}
+\ReaderUse{sec:verification}{paper-start}{\F_q}
+\ReaderUse{sec:verification}{paper-start}{q}
+\ReaderUse{sec:verification}{paper-start}{k}
+\ReaderUse{sec:verification}{sec:intro}{G_{n,k}}
+\ReaderAlias{sec:verification}{G_{n,k}}{G_{6,4}, G_{6,5}}
+\ReaderUse{sec:verification}{sec:intro}{\omega}
+\ReaderUse{sec:verification}{sec:intro}{V_4}
+\ReaderUse{sec:verification}{sec:n5}{\Q}
+\ReaderSymbol{sec:verification}{x}
+  {Polynomial variable}{Variable}
+  {The variable of the polynomial that defines a field. Its class generates the field over $\F_p$.}
+  {}
+  {sec:verification}
+
+% --- References ---
+\ReaderUse{references}{paper-start}{\overline{M}_{0,n}}
+\ReaderUse{references}{passage:related}{k}
+\ReaderUse{references}{passage:related}{n}
+\ReaderSymbol{references}{\mathcal{M}_{0,n+3}}
+  {Moduli space}{Real or complex manifold}
+  {The ordered $(n+3)$-tuples of distinct points of the projective line up to projective maps.}
+  {}
+  {passage:related}

@@ -1,0 +1,56 @@
+{
+ "context": "Take \\(n\\) different points on the projective line over a field and count two choices as the same when a projective map carries one to the other. Join two such [configurations](term:configuration) when they become the same after one point is left out of both, namely the point in the same position. Then forget everything except which pairs are joined. Does this graph still know the points? For at least seven points it does over every field with at least \\(n\\) elements: every symmetry of the graph permutes the positions and applies a symmetry of the field, and nothing else. The hard part is that an edge does not say which point was left out.",
+ "figure": {
+  "title": "Which point was left out?",
+  "text": "A [fibre](term:fibre) is a set of configurations that differ in one position only. Two disjoint fibres may leave out the same position or different ones. Count the fibres that meet both. For six points, compare the counts at field size 11 and at 9. The test needs a larger number for some fibres of the same class than for any two fibres of different classes. When it fails, the theorem can still be true: a computer check settles sizes 7 and 9, and at size 8 the graph has extra symmetries."
+ },
+ "results": [
+  [
+   "thm:main",
+   "If the graphs over two fields are isomorphic, then the fields are isomorphic, and every isomorphism of the graphs comes from exactly one permutation of the positions together with one field isomorphism. This holds for at least seven points when the first field has at least as many elements as there are points, for six points when it has at least ten elements or exactly 7 or 9, and for five points when it has at least 14 elements or exactly 11 or 13. The second field is arbitrary."
+  ],
+  [
+   "thm:ten-clique",
+   "For five points and any field, a set of pairwise joined configurations that lies in no single fibre has at most ten members. Ten is reached over every field that contains a primitive cube root of unity and whose characteristic is neither 2 nor 3."
+  ]
+ ],
+ "matters": [
+  "With five points a clique need not lie in a fibre, but [such a clique has at most ten vertices](result:thm:ten-clique). Fibres with more than ten vertices can therefore be recognized by their size. With six or more points [every triangle lies in a fibre](result:lem:no-triangles).",
+  "One missing map does no harm in general, but two do. When all but one of the \\(n\\) positions give edges, the graph [still has only the expected symmetries](result:thm:k-of-n), under a condition on the field size. When two or more give none, there are fields over which extra symmetries appear.",
+  "For six or more points the proof becomes an algorithm. In the stated range of field sizes it takes an unlabelled graph and [either rejects it or returns coordinates](result:thm:recognition), which can be checked independently.",
+  "The bounds on the field size are not only a matter of method. With five points over 5, 7, 8 or 9 elements, and with six points over 8 elements, the graph [has more symmetries than expected](result:tab:boundary)."
+ ],
+ "terms": {
+  "configuration": {
+   "title": "Configuration of points",
+   "text": "An ordered list of \\(n\\) different points of the projective line \\(\\PP^1(F)\\), that is, of the field with one point \\(\\infty\\) added. Two lists count as one configuration when a map \\(t\\mapsto(at+b)/(ct+d)\\) carries the first to the second. Exactly one such map moves the first three points to \\(0\\), \\(1\\) and \\(\\infty\\). So a configuration is described by the remaining \\(n-3\\) points, which are different elements of the field other than \\(0\\) and \\(1\\).",
+   "pictures": [],
+   "more": {
+    "text": "Cross-ratio on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cross-ratio"
+   }
+  },
+  "fibre": {
+   "title": "Fibre and class",
+   "text": "All configurations that agree after the point in one fixed position has been left out. Any two of them are joined in the graph, so a fibre is a clique. Over a field with \\(q\\) elements it has \\(q-n+2\\) members, because the free point must avoid the \\(n-1\\) others among the \\(q+1\\) points of the line. Every position gives one class of fibres, and the fibres of a class do not overlap and together contain every configuration.",
+   "pictures": [
+    {
+     "image": "terms/fibre.svg",
+     "title": "Three members of one fibre",
+     "alt": "Three horizontal lines with six marked points each. Five of the points are at the same places on every line. The sixth, a filled blue dot, is at a different place on each line.",
+     "caption": "Open circles are the five points that agree. The filled dot is the point in the position that is left out. This is a schematic picture for \\(n=6\\)."
+    }
+   ],
+   "more": {
+    "text": "Fibre on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Fiber_(mathematics)"
+   }
+  }
+ },
+ "related": [
+  {
+   "paper": "continuation-graph-rigidity",
+   "relation": "Its graph has the same vertices for five points, but only four of the five positions give edges. The present paper uses its algebra to rebuild the field."
+  }
+ ]
+}

@@ -1,10 +1,9 @@
 """Higher-n boundary and k-of-n forgetful-map rigidity census on M_{0,n}(F).
 
 Certifies:
-1. Symbolic sharpness for G5(F) in harmonic (char != 2,3: |C| <= 6) and char 3 (a = -1: |C| <= 7):
-   - Harmonic a = -1: all 7 non-id elements of D4 reduce to <= 2 outside points (|C| <= 6).
-   - Char 3 a = -1: all 12 intersections T_i cap D_j are illegal; each D_j contributes <= 1
-     (checked symbolically on D1 via dx), so |C \\ L| <= 1 + max(2, 1) = 3 => |C| <= 7.
+1. Symbolic check for G5(F) in the harmonic case (char != 2,3): at a = -1 the two 4-cycles of D4
+   cannot both give a vertex adjacent to P, as used for |C| <= 6. The characteristic-3 case is in
+   g5_ten_clique_and_boundary.py.
 2. G5(F_9) piecewise-Frobenius central involution: identity on the 30 vertices in union(c_i = 2),
    Frobenius on the remaining 12 vertices, verified edge-by-edge as an automorphism of G5(F_9).
 3. n = 6 boundary: G6(F_7) rigid (720), G6(F_8) index 2 (4320, fibre-preserving, 6(J6-I6)
@@ -45,45 +44,7 @@ def verify_symbolic_sharpness():
     # Check difference of the two quadratic factors (y0^2 + 2y0 - 1) and (y0^2 - 2y0 - 1) is 4*y0
     assert sp.expand((y0**2 + 2*y0 - 1) - (y0**2 - 2*y0 - 1)) == 4 * y0
 
-    # 2. Char 3 (a = -1): all 12 intersections Ti cap Dj are illegal (only roots in {0, 1, -1} with x0 in {0,1} or 1=0)
-    Ts = [
-        ("T1", None),
-        ("T2", -y0),
-        ("T3", -y0 - 1),
-        ("T4", -y0 / (y0 + 1)),
-    ]
-    Ds = [
-        ("D1", lambda x: x - y0**2),
-        ("D2", lambda x: x + y0**2 + y0),
-        ("D3", lambda x: x*(y0 + 1) + y0**2),
-    ]
-    intersections = {}
-    for tname, x_expr in Ts:
-        for dname, dfn in Ds:
-            if x_expr is None:
-                eq = sp.Poly(dfn(x0).subs(y0, -1), x0, modulus=3)
-                assert eq.as_expr() in (x0 - 1, x0, sp.Integer(1)), eq
-                intersections[f"{tname}_{dname}"] = str(eq.as_expr())
-            else:
-                num, _ = sp.fraction(sp.together(dfn(x_expr)))
-                p = sp.Poly(num, y0, modulus=3)
-                # Every root in F_3bar must be in {0, 1, -1}; check by dividing out y0, y0-1, y0+1
-                rem = p
-                for lf in (y0, y0 - 1, y0 + 1):
-                    fp = sp.Poly(lf, y0, domain=sp.GF(3))
-                    while not rem.is_zero:
-                        qq, rr = sp.div(rem, fp, domain=sp.GF(3))
-                        if rr.is_zero:
-                            rem = qq
-                        else:
-                            break
-                assert rem.degree() == 0 and not rem.is_zero, (tname, dname, p)
-                # Also verify that if y0 = -1 is a root, x_expr(-1) is in {0, 1} (illegal!)
-                if p.eval(-1) % 3 == 0:
-                    x_at_m1 = sp.simplify(x_expr.subs(y0, -1))
-                    assert int(x_at_m1) % 3 in (0, 1), (tname, dname, x_at_m1)
-                intersections[f"{tname}_{dname}"] = str(p.as_expr())
-    return dict(harmonic_dx_factors=dx_factors, char3_Ti_Dj_all_illegal=True, char3_intersections=intersections)
+    return dict(harmonic_dx_factors=dx_factors)
 
 
 def verify_g5_f9_piecewise_frob():
@@ -207,7 +168,7 @@ def main():
     g.add_argument('--out'); g.add_argument('--check')
     args = ap.parse_args()
     data = dict(
-        schema='m0n-boundary-and-hierarchy/1',
+        schema='m0n-boundary-and-hierarchy/2',
         symbolic_sharpness=verify_symbolic_sharpness(),
         g5_f9_piecewise_frob=verify_g5_f9_piecewise_frob(),
         n6_boundary=[

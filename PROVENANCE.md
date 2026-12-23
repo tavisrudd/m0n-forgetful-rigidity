@@ -1,7 +1,7 @@
 # Export provenance
 
 - Public repository: `https://github.com/tavisrudd/m0n-forgetful-rigidity`
-- Exported-content SHA-256: `05de74ede467d1b20b54f9d4ce005a8b9dc87a078e6dbc20c808e1e0b9210dd4`
+- Exported-content SHA-256: `f5abfbfbb1866cc2b72de9370b2d06fb5f5905a3d43ca0a5080287dddfb3e3f1`
 - Export method: deterministic, content-addressed source materialization.
 - File hashes are recorded in `export-manifest.json`; the public Git commit is the repository's own `git rev-parse HEAD`.
-- Private source-authority and exporter-registry identifiers are deliberately not part of this public provenance record.
+not part of this public provenance record.

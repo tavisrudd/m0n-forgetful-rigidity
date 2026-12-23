@@ -9,7 +9,7 @@ PYTHON ?= python3
 
 all: $(PDF)
 
-$(PDF): $(TEX)
+$(PDF): $(TEX) reader-annotations.tex
 	pdflatex -interaction=nonstopmode -halt-on-error $(TEX)
 	pdflatex -interaction=nonstopmode -halt-on-error $(TEX)
 	pdflatex -interaction=nonstopmode -halt-on-error $(TEX)

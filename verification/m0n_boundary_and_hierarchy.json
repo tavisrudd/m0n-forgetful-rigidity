@@ -171,23 +171,8 @@
    "vertices": 720
   }
  },
- "schema": "m0n-boundary-and-hierarchy/1",
+ "schema": "m0n-boundary-and-hierarchy/2",
  "symbolic_sharpness": {
-  "char3_Ti_Dj_all_illegal": true,
-  "char3_intersections": {
-   "T1_D1": "x0 - 1",
-   "T1_D2": "x0",
-   "T1_D3": "1",
-   "T2_D1": "-y0**2 - y0",
-   "T2_D2": "y0**2",
-   "T2_D3": "-y0",
-   "T3_D1": "-y0**2 - y0 - 1",
-   "T3_D2": "y0**2 - 1",
-   "T3_D3": "y0 - 1",
-   "T4_D1": "-y0**3 - y0**2 - y0",
-   "T4_D2": "y0**3 - y0**2",
-   "T4_D3": "y0**2 - y0"
-  },
   "harmonic_dx_factors": {
    "(0213)": "-y0*(y0 - 1)**2*(y0**2 + 1)*(y0**2 + 2*y0 - 1)",
    "(0312)": "-y0*(y0 - 1)**2*(y0**2 + 1)*(y0**2 - 2*y0 - 1)"

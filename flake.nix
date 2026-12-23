@@ -1,5 +1,5 @@
 {
-  description = "Pinned toolchain for Combinatorial Rigidity of Forgetful-Map Graphs on M_{0,n}(F)";
+  description = "Toolchain for Combinatorial Rigidity of Forgetful-Map Graphs on M_{0,n}(F)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

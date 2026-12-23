@@ -115,31 +115,268 @@
    "vertices": 42
   }
  ],
- "char3_q27": {
-  "a": 2,
-  "max_bucket_size": 4,
-  "max_outside_clique": 3,
-  "max_total_clique": 7,
-  "q": 27
- },
- "schema": "g5-ten-clique-and-boundary/1",
+ "four_point_cliques": [
+  {
+   "inadmissible_projections": 102,
+   "max_clique_with_four_on_fibre": 5,
+   "max_nonfibre_clique": 5,
+   "max_outside": 1,
+   "max_outside_a_minus_one": null,
+   "modulus": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "q": 8,
+   "vertices": 30,
+   "witness": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     6
+    ]
+   ]
+  },
+  {
+   "inadmissible_projections": 132,
+   "max_clique_with_four_on_fibre": 6,
+   "max_nonfibre_clique": 6,
+   "max_outside": 2,
+   "max_outside_a_minus_one": 2,
+   "modulus": [
+    1,
+    0,
+    1
+   ],
+   "q": 9,
+   "vertices": 42,
+   "witness": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     4
+    ]
+   ]
+  },
+  {
+   "inadmissible_projections": 240,
+   "max_clique_with_four_on_fibre": 6,
+   "max_nonfibre_clique": 6,
+   "max_outside": 2,
+   "max_outside_a_minus_one": 2,
+   "modulus": null,
+   "q": 11,
+   "vertices": 72,
+   "witness": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     8
+    ]
+   ]
+  },
+  {
+   "inadmissible_projections": 686,
+   "max_clique_with_four_on_fibre": 7,
+   "max_nonfibre_clique": 7,
+   "max_outside": 3,
+   "max_outside_a_minus_one": null,
+   "modulus": [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "q": 16,
+   "vertices": 182,
+   "witness": [
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     15,
+     2
+    ]
+   ]
+  },
+  {
+   "inadmissible_projections": 756,
+   "max_clique_with_four_on_fibre": 6,
+   "max_nonfibre_clique": 6,
+   "max_outside": 2,
+   "max_outside_a_minus_one": 2,
+   "modulus": null,
+   "q": 17,
+   "vertices": 210,
+   "witness": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     12,
+     4
+    ]
+   ]
+  },
+  {
+   "inadmissible_projections": 2256,
+   "max_clique_with_four_on_fibre": 6,
+   "max_nonfibre_clique": 6,
+   "max_outside": 2,
+   "max_outside_a_minus_one": 1,
+   "modulus": [
+    1,
+    0,
+    2,
+    1
+   ],
+   "q": 27,
+   "vertices": 600,
+   "witness": [
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     3,
+     14
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     20
+    ]
+   ]
+  }
+ ],
+ "schema": "g5-ten-clique-and-boundary/2",
  "symbolic": {
   "char2_v4_excluded": true,
+  "char3_derangement_classes_meet": {
+   "x0 + y0**2 + y0 and x0 - y0**2": "y0**2 - y0",
+   "x0 + y0**2 + y0 and x0*y0 + x0 + y0**2": "-y0**3 - y0**2 - y0",
+   "x0 - y0**2 and x0*y0 + x0 + y0**2": "y0**3 - y0**2"
+  },
+  "char3_one_neighbour_per_derangement_class": true,
   "char3_s4_classes": {
-   "-1": 2,
-   "-x0 + y0**2": 2,
-   "-x0 - y0": 1,
-   "-x0 - y0 - 1": 1,
-   "-x0 - y0**2 - y0": 1,
-   "-x0*y0 - x0 - y0": 1,
-   "-x0*y0 - x0 - y0**2": 3,
-   "1": 4,
-   "x0 + y0": 1,
-   "x0 + y0 + 1": 1,
-   "x0 + y0**2 + y0": 2,
-   "x0 - y0**2": 1,
-   "x0*y0 + x0 + y0": 1,
+   "1": 6,
+   "x0 + y0": 2,
+   "x0 + y0 + 1": 2,
+   "x0 + y0**2 + y0": 3,
+   "x0 - y0**2": 3,
+   "x0*y0 + x0 + y0": 2,
+   "x0*y0 + x0 + y0**2": 3,
    "y0 + 1": 2
+  },
+  "char3_three_cycles_force": {
+   "x0 + y0": "y2 = 1",
+   "x0 + y0 + 1": "y3 = 0",
+   "x0*y0 + x0 + y0": "y4 = infinity",
+   "y0 + 1": "y1 = a"
   },
   "chasles_cross_ratio": "a",
   "explicit_10_clique_Q_omega": [
